@@ -566,6 +566,9 @@ html, body {
 .inv-row.total { border-top: 2px solid var(--ink); border-bottom: 0; margin-top: 2px; }
 .inv-row.total.ok b { color: #3f8a3a; }
 .inv-row.total.warn b { color: #c4463a; }
+.tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+.tabs .tab { flex: 1; min-height: 44px; border: 2px solid #37241d; border-radius: 10px; background: #f3e6d0; color: #8a6a55; font: inherit; font-size: 14px; }
+.tabs .tab.on { background: #ffd2dc; color: #37241d; }
 .build-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .build-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;

@@ -1,6 +1,6 @@
 // 농장 배치: 칸, 짓기, 옮기기, 없애기, 길 찾기. GAME_SPEC 6-1.
 import type { Building } from './data';
-import { building, buildings, isOpen } from './data';
+import { building, buildings, decor, isOpen } from './data';
 import type { GameState, Placed } from './state';
 
 /** 농장 크기 (칸). 처음 6×8칸, 땅을 넓히면 위로 늘어남 (state.rows) */
@@ -34,6 +34,12 @@ export function hasLab(state: GameState): boolean {
 export function hiddenInBuildList(state: GameState, b: Building): boolean {
   if (b.needs === 'pig' && !state.pig) return true;
   return !!b.once && state.placed.some((p) => p.id === b.id);
+}
+
+/** 손님이 들어오며 하는 꾸미기 칭찬 (장식을 산 적이 없으면 null). roll은 0~1 난수 */
+export function decorLine(state: GameState, roll: number, pick: number): string | null {
+  if (!(state.decorEver > 0) || roll >= decor.chance) return null;
+  return decor.lines[Math.floor(pick * decor.lines.length) % decor.lines.length];
 }
 
 /** 농장 등급이 모자라 아직 못 짓는지 */
@@ -90,6 +96,7 @@ export function placeBuilding(state: GameState, id: string, c: number, r: number
   state.coins -= b.cost;
   state.ledger.spent += b.cost;
   if (id !== 'path') state.ledger.builds++;
+  if (b.decor) state.decorEver = (state.decorEver ?? 0) + 1;
   const p: Placed = { uid: `p${state.nextUid++}`, id, c, r, ...(b.grows ? { growth: 0, ready: false } : {}) };
   state.placed.push(p);
   return p;

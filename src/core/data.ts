@@ -11,6 +11,7 @@ import contestsRaw from '../../data/contests.json';
 import gradesRaw from '../../data/grades.json';
 import recipesRaw from '../../data/recipes.json';
 import levelsRaw from '../../data/levels.json';
+import decorRaw from '../../data/decor.json';
 
 export type StatKey = 'taste' | 'yield' | 'charm' | 'mood';
 
@@ -70,6 +71,8 @@ export interface Building {
   once?: boolean;
   /** 연구실: 있어야 메뉴 개발이 열림 */
   lab?: boolean;
+  /** 꾸미기 칸에 나오는 장식 */
+  decor?: boolean;
   /** 이 시설을 고쳐서 만듦 (새 축사 ← 축사). 놓지 않고 그 자리에서 바뀜 */
   upgradeOf?: string;
   /** 창고 우유를 파는 가게 (매점, 카페). 손님이 길로 찾아옴 */
@@ -264,6 +267,9 @@ export function recipe(id: string): Recipe {
   if (!r) throw new Error(`메뉴 없음: ${id}`);
   return r;
 }
+
+/** 농장 꾸미기 손님 말 (data/decor.json) */
+export const decor = decorRaw as { chance: number; lines: string[] };
 
 /** 목장 레벨 (data/levels.json) */
 export const levels = levelsRaw as {

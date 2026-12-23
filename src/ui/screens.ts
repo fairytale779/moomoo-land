@@ -224,12 +224,24 @@ export function openMap(ctx: Ctx, spots: Spot[], onReset: () => void, music?: { 
   p = ctx.ui.panel('지도', body);
 }
 
+/** 짓기 창에서 마지막으로 본 칸 (시설 / 꾸미기) */
+let buildTab: 'build' | 'decor' = 'build';
+
 /** 아래 '짓기' 버튼: 지을 시설 목록. id를 고르면 놓기, null이면 옮기기/없애기.
  *  고치기(새 축사)와 땅 넓히기는 그 자리에서 바로 바뀜 (onChanged) */
 export function openBuildList(ctx: Ctx, onPick: (id: string | null) => void, more: { onChanged: (msg: string) => void }) {
   const s = ctx.state;
   const body = document.createElement('div');
-  body.innerHTML = '<p class="muted small">고른 뒤 농장 칸을 눌러 놓아요. 없애면 반값을 돌려받아요.</p><div class="build-grid"></div>';
+  const decorTab = buildTab === 'decor';
+  body.innerHTML = `<div class="tabs"><button class="tab ${decorTab ? '' : 'on'}" data-t="build">시설</button><button class="tab ${decorTab ? 'on' : ''}" data-t="decor">꾸미기</button></div>
+    <p class="muted small">${decorTab ? '농장을 예쁘게 꾸며요. 놓은 건 아래 <b>위치 바꾸기</b>로 언제든 옮길 수 있어요.' : '고른 뒤 농장 칸을 눌러 놓아요. 없애면 반값을 돌려받아요.'}</p><div class="build-grid"></div>`;
+  for (const t of body.querySelectorAll<HTMLButtonElement>('.tab'))
+    t.addEventListener('click', () => {
+      if (t.dataset.t === buildTab) return;
+      buildTab = t.dataset.t as 'build' | 'decor';
+      p.close();
+      openBuildList(ctx, onPick, more);
+    });
   const grid = body.querySelector('.build-grid')!;
   let p: { close: () => void };
   const card = (name: string, cost: number, eff: string, lockGrade: number | null, onBuy: () => void) => {
@@ -248,7 +260,7 @@ export function openBuildList(ctx: Ctx, onPick: (id: string | null) => void, mor
     grid.appendChild(el);
   };
   for (const b of buildList()) {
-    if (hiddenInBuildList(s, b)) continue;
+    if (hiddenInBuildList(s, b) || !!b.decor !== decorTab) continue;
     const lock = lockedByGrade(s, b) ? b.grade! : null;
     if (b.upgradeOf) {
       // 고칠 게 없으면 (이미 고쳤으면) 안 보임
@@ -265,11 +277,11 @@ export function openBuildList(ctx: Ctx, onPick: (id: string | null) => void, mor
   }
   // 땅 넓히기 (등급 ★3부터)
   const land = grades.land;
-  if (rowsOf(s) < land.maxRows)
+  if (!decorTab && rowsOf(s) < land.maxRows)
     card(land.name, land.cost, land.effect, (s.grade ?? 1) < land.grade ? land.grade : null, () => {
       if (expandLand(s, land.cost, land.addRows, land.maxRows)) more.onChanged(`땅이 넓어졌어요! 이제 ${COLS}×${rowsOf(s)}칸`);
     });
-  p = ctx.ui.panel('짓기', body, [{ label: '옮기기 · 없애기', onClick: () => onPick(null) }]);
+  p = ctx.ui.panel('짓기', body, [{ label: '위치 바꾸기 · 없애기', onClick: () => onPick(null) }]);
 }
 
 /** 매점을 누르면: 파는 값과 길 상태 */

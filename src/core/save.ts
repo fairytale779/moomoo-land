@@ -79,6 +79,11 @@ function migrate(data: { version?: number } & Partial<GameState>): GameState {
     const flavors = new Set<string>([...(data.ledger?.flavors ?? []), ...(data.animals ?? []).map((a: { flavor: string }) => a.flavor)]);
     data = { ...data, version: 9, level: 1, xp: 0, coinXp: 0, flavorsEver: [...flavors] };
   }
+  if (data.version === 9) {
+    // 9 → 10: 농장 꾸미기. 지금 놓여 있는 장식(벤치, 꽃밭)을 산 걸로 셈
+    const bought = (data.placed ?? []).filter((p: { id: string }) => p.id === 'bench' || p.id === 'flower').length;
+    data = { ...data, version: 10, decorEver: bought };
+  }
   if (data.version !== SAVE_VERSION) throw new Error(`모르는 저장 버전: ${data.version}`);
   return { ...newGameState(), ...data } as GameState;
 }

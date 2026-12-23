@@ -3,7 +3,7 @@ import { animalKind, building, customer, hero, start } from '../core/data';
 import type { Customer } from '../core/data';
 import { openMenuLab } from '../ui/menu';
 import { customerPool, serve } from '../core/customers';
-import { canPlace, cellsOf, charmMultAt, COLS, ENTRANCE_COL, isPath, moveBuilding, placeBuilding, placedAt, refundOf, removeBuilding, routeTo, rowsOf, shopsOf, visitBonus, waitFactorAt } from '../core/farm';
+import { canPlace, cellsOf, decorLine, charmMultAt, COLS, ENTRANCE_COL, isPath, moveBuilding, placeBuilding, placedAt, refundOf, removeBuilding, routeTo, rowsOf, shopsOf, visitBonus, waitFactorAt } from '../core/farm';
 import { collectField, harvest, productName } from '../core/rules';
 import type { Placed } from '../core/state';
 import { openAnimalPanel, openBuildList, openCrate, openStall, openStorage } from '../ui/screens';
@@ -508,7 +508,14 @@ export class FarmScene extends Phaser.Scene {
     // 첫 손님은 꼬마 (이야기에서 지나가던 그 아이)
     const who: Customer = !s.hearts.kid && pool.some((c) => c.id === 'kid') ? customer('kid') : pool[Math.floor(Math.random() * pool.length)];
     const path = [{ x: GATE.x, y: GAME_H - BOTTOM_BAR_H + 30 }, { x: GATE.x, y: EXIT_Y + 20 }, ...pick.route.map((x) => stand(x.c, x.r))];
-    this.guests.push(new Guest(this, who, path, pick.p.uid));
+    const g = new Guest(this, who, path, pick.p.uid);
+    // 장식을 산 적이 있으면 가끔 꾸민 걸 알아봐 줌
+    const line = decorLine(s, Math.random(), Math.random());
+    if (line) {
+      g.say = line;
+      g.sayT = 3;
+    }
+    this.guests.push(g);
   }
 
   private queue(stallUid: string) {

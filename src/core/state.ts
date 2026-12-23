@@ -1,7 +1,7 @@
 import type { StatKey } from './data';
 import { FREE_SNACK, building, start } from './data';
 
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 export type Place = 'farm' | 'town' | 'shop';
 
@@ -105,6 +105,7 @@ export interface GameState {
   xp: number; // 이번 레벨에서 모은 경험치
   coinXp: number; // 경험치로 아직 안 바꾼 번 코인 (coinsPerXp마다 1)
   flavorsEver: string[]; // 지금까지 짜 본 맛 (등급 조건)
+  decorEver: number; // 지금까지 산 장식 수 (하나라도 있으면 손님이 꾸민 걸 알아봄)
 }
 
 export function newGameState(): GameState {
@@ -139,6 +140,7 @@ export function newGameState(): GameState {
     xp: 0,
     coinXp: 0,
     flavorsEver: [],
+    decorEver: 0,
   };
 }
 
