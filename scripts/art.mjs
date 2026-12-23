@@ -24,6 +24,7 @@ const OUT = 'assets/sprites';
  * kernel: 'nearest' 는 큰 픽셀 그림용, 기본은 부드럽게 줄임
  * allWhite: 테두리에 갇힌 흰색까지 전부 지움 (울타리 사이 틈)
  * noGray: 회색 얼룩을 지움 (회색이 없는 그림만)
+ * main: 큰 덩어리만 남김 (한 장을 칸으로 자를 때 옆 그림 조각 지우기)
  * dir: 저장할 폴더 (기본 assets/sprites)
  */
 const H = { w: 40, h: 44, bg: 'white', box: [40, 44], noGray: true };
@@ -96,6 +97,8 @@ const LIST = [
   { name: 'cafe', src: '우유와 디저트가 있는 아늑한 픽셀 카페.png', w: 148, h: 104, bg: 'white' },
   // 꿀꿀 인턴 표정 (메뉴 개발 창, 같은 칸 크기)
   ...[['pig_yay', '반짝이는 앞치마 돼지-1.png'], ['pig_hmm', '앞치마를 입은 호기심 많은 아기 돼지-2.png'], ['pig_faint', '기절한 앞치마 돼지와 별들-3.png']].map(([name, src]) => ({ name, src, w: 56, h: 48, bg: 'white', box: [56, 48] })),
+  // 꾸미기 장식 (한 장에 2줄 5칸, 1칸짜리)
+  ...['tree', 'pot', 'lamp', 'scarecrow', 'milkcan', 'haybale', 'birdhouse', 'pinwheel', 'mailbox', 'signpost'].map((n, i) => ({ name: `decor_${n}`, src: '귀여운 농장 장식 픽셀 스티커 시트.png', part: [5, 2, i], w: 44, h: 46, bg: 'white', main: true, box: [48, 48] })),
   // 작은 아이콘 (금화, 우유병, 하트). HTML 글자 옆에 씀
   ...['coin', 'milk', 'heart'].map((n, i) => ({ name: `icon_${n}`, src: '귀여운 복고풍 소 아이콘 세트.png', pieces: i, w: 16, h: 16, bg: 'white', box: [16, 16] })),
 
@@ -183,6 +186,34 @@ async function raw(img) {
 }
 const fromRaw = (d, W, Hh) => sharp(d, { raw: { width: W, height: Hh, channels: 4 } });
 
+/** 큰 덩어리만 남기고, 옆 그림에서 넘어온 작은 조각은 지움 (main: true) */
+function keepMain(d, W, Hh) {
+  const lab = new Int32Array(W * Hh).fill(-1);
+  const sizes = [];
+  for (let s0 = 0; s0 < W * Hh; s0++) {
+    if (lab[s0] !== -1 || d[s0 * 4 + 3] === 0) continue;
+    const id = sizes.length;
+    let n = 0;
+    const st = [s0];
+    lab[s0] = id;
+    while (st.length) {
+      const p = st.pop();
+      n++;
+      const x = p % W, y = (p - x) / W;
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= Hh) continue;
+          const q = ny * W + nx;
+          if (lab[q] === -1 && d[q * 4 + 3] !== 0) { lab[q] = id; st.push(q); }
+        }
+    }
+    sizes.push(n);
+  }
+  const big = Math.max(0, ...sizes);
+  for (let p = 0; p < W * Hh; p++) if (lab[p] !== -1 && sizes[lab[p]] < big * 0.05) d[p * 4 + 3] = 0;
+}
+
 async function build(e) {
   let img = sharp(path.join(SRC, e.src));
   if (e.part) {
@@ -199,6 +230,7 @@ async function build(e) {
     // 아치 안쪽처럼 갇힌 하늘도 위쪽 절반에서는 지움
     for (let i = 0; i < (W * Hh * 4) / 2; i += 4) if (isSky(d, i)) d[i + 3] = 0;
   }
+  if (e.main) keepMain(d, W, Hh);
   if (e.allWhite) for (let i = 0; i < d.length; i += 4) if (near(d, i)) d[i + 3] = 0;
   if (e.pieces !== undefined) {
     const [a, b] = columnPieces(d, W, Hh)[e.pieces];
