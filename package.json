@@ -10,7 +10,8 @@
     "test": "vitest run",
     "art": "node scripts/art.mjs",
     "deploy": "npm run build && cd ../TopOfToeguen/server && npx wrangler pages deploy ../../moomooland/dist --project-name moomoo-test-4ugak --branch main --commit-dirty=true",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "sim": "vitest run --config vitest.sim.config.ts"
   },
   "dependencies": {
     "@fontsource/jua": "^5.3.1",

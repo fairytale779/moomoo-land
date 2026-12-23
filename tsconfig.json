@@ -11,5 +11,5 @@
     "noEmit": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "data"]
+  "include": ["src", "data", "sim/year.ts"]
 }
