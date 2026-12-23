@@ -1,0 +1,16 @@
+[
+  {"id":"path","name":"길","w":1,"h":1,"cost":5,"effect":"손님이 다님","available":1,"sprite":"path"},
+  {"id":"barn","name":"축사","w":2,"h":2,"cost":200,"effect":"동물 3마리 수용","capacity":3,"available":1,"sprite":"barn_old","label":"축사 (창고)"},
+  {"id":"barn2","name":"새 축사","w":2,"h":2,"cost":500,"effect":"낡은 축사를 고침. 동물 5마리 수용","capacity":5,"available":1,"grade":2,"upgradeOf":"barn","sprite":"barn_new","label":"새 축사 (창고)","removable":false},
+  {"id":"stall","name":"우유 매점","w":2,"h":1,"cost":300,"effect":"창고 우유를 손님에게 제값에 팖. 손님 1명씩 응대","available":1,"sprite":"stall","sells":true,"serveAtOnce":1},
+  {"id":"lab","name":"연구실","w":2,"h":2,"cost":400,"effect":"메뉴 개발. 돼지 인턴 근무지","available":1,"buildable":false,"note":"5단계(메뉴 개발)에서 열림"},
+  {"id":"crate","name":"납품 상자","w":1,"h":1,"cost":0,"effect":"넣어 두면 마을 우유 수레가 가져가고 반값을 줌. 대문 옆에 처음부터 1개 있음","available":1,"buildable":false,"removable":false,"sprite":"crate"},
+  {"id":"berryfield","name":"딸기밭","w":2,"h":1,"cost":180,"effect":"1달마다 딸기 2개","grows":"strawberry","amount":2,"available":1,"sprite":"berryfield_3"},
+  {"id":"bench","name":"벤치","w":1,"h":1,"cost":40,"effect":"근처 매점에서 기다리는 불만이 절반","available":1,"sprite":"bench","waitFactor":0.5,"range":2},
+  {"id":"flower","name":"꽃밭","w":1,"h":1,"cost":60,"effect":"동물 기분이 1주마다 2씩 덜 줄어듦","available":1,"sprite":"flowerbed","moodPerWeek":2},
+  {"id":"coop","name":"닭장","w":2,"h":1,"cost":300,"effect":"닭 4마리 수용","available":2},
+  {"id":"windmill","name":"풍차","w":2,"h":2,"cost":900,"effect":"근처(2칸 안) 딸기밭 수확 2배","available":1,"grade":3,"range":2,"fieldMult":2,"sprite":"windmill"},
+  {"id":"photozone","name":"포토존","w":1,"h":1,"cost":500,"effect":"근처(2칸 안) 매점 손님 만족에 동물 매력이 2배로 들어감","available":1,"grade":3,"range":2,"charmMult":2,"sprite":"photozone"},
+  {"id":"cafe","name":"디저트 카페","w":3,"h":2,"cost":1800,"effect":"창고 우유를 파는 큰 가게. 손님 3명 동시 응대","available":1,"grade":4,"sells":true,"serveAtOnce":3,"sprite":"cafe"},
+  {"id":"fountain","name":"분수대","w":2,"h":2,"cost":2500,"effect":"손님이 더 자주, 더 많이 옴","available":1,"grade":5,"visitFactor":0.7,"extraGuests":2,"sprite":"fountain"}
+]

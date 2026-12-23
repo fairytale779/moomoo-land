@@ -1,0 +1,13 @@
+[
+  {"id": "hay", "name": "건초", "productName": "흰 우유", "cost": 0, "priceMult": 1.0, "patch": "#6a5c5e", "body": "#fdf9f3", "icon": "snack_hay", "stats": {"mood": 1}, "available": 1},
+  {"id": "strawberry", "name": "딸기", "cost": 40, "priceMult": 1.4, "patch": "#f78a98", "body": "#fff4f3", "icon": "snack_strawberry", "stats": {"charm": 3}, "available": 1},
+  {"id": "banana", "name": "바나나", "cost": 50, "priceMult": 1.5, "patch": "#facd5c", "body": "#fff9de", "icon": "snack_banana", "stats": {"yield": 3}, "available": 1},
+  {"id": "choco", "name": "초코", "cost": 80, "priceMult": 1.8, "patch": "#684232", "body": "#f0d9c0", "icon": "snack_choco", "stats": {"taste": 4}, "available": 1},
+  {"id": "mint", "name": "민트", "cost": 110, "priceMult": 2.0, "patch": "#704a3a", "body": "#c8f0e1", "icon": "snack_mint", "stats": {"taste": 3, "mood": -1, "charm": 3}, "available": 1},
+  {"id": "blueberry", "name": "블루베리", "cost": 150, "priceMult": 2.3, "patch": "#8486d2", "body": "#f0eefc", "icon": "snack_blueberry", "stats": {"taste": 3, "yield": 3}, "available": 1},
+  {"id": "honey", "name": "꿀", "cost": 200, "priceMult": 2.6, "patch": "#e59a2f", "body": "#fff0c9", "icon": null, "stats": {"taste": 4, "mood": 3}, "available": 2},
+  {"id": "coffee", "name": "커피", "cost": 240, "priceMult": 2.8, "patch": "#4f3428", "body": "#e6d3bf", "icon": null, "stats": {"yield": 8, "mood": -3}, "available": 2},
+  {"id": "matcha", "name": "말차", "cost": 280, "priceMult": 3.0, "patch": "#6f9a4c", "body": "#eaf3d6", "icon": null, "stats": {"taste": 6, "charm": 2}, "available": 2},
+  {"id": "chili", "name": "고추", "cost": 350, "priceMult": 3.4, "patch": "#d9412f", "body": "#ffe3d6", "icon": null, "stats": {"taste": 8, "mood": -4}, "available": 3},
+  {"id": "cottoncandy", "name": "솜사탕", "cost": 500, "priceMult": 4.0, "patch": "#8fc9f0", "body": "#ffe3f2", "icon": null, "stats": {"charm": 10}, "available": 3}
+]

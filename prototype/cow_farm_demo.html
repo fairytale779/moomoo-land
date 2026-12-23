@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>젖소 농장 체험판</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;background:#cfe8b0;color:#37241d;padding:16px;font-weight:600}
+main{max-width:760px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.box{background:#fffaf0;border:4px solid #37241d;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#coin{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#field{position:relative;background:#a9d47f;border:4px solid #37241d;height:300px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px}
+#cow{background:none;border:0;cursor:pointer;padding:0}#cow canvas{width:248px;height:224px;image-rendering:pixelated;display:block}
+#cow:focus-visible,.s:focus-visible{outline:4px solid #2f6fd0;outline-offset:2px}
+.hic{animation:h .35s 3}@keyframes h{40%{transform:translateY(-12px) scale(.98,1.04)}}
+.sq{animation:q .3s}@keyframes q{40%{transform:scale(1.08,.88) translateY(8px)}}
+.pop{position:absolute;top:70px;left:50%;background:#fffaf0;border:3px solid #37241d;padding:4px 10px;white-space:nowrap;animation:p 1.1s forwards;pointer-events:none}
+@keyframes p{from{transform:translate(-50%,20px)}to{transform:translate(-50%,-40px);opacity:0}}
+#say{position:absolute;top:12px;left:12px;right:12px;text-align:center}
+#bar{position:absolute;bottom:8px;left:50%;width:180px;margin-left:-90px;height:14px;border:3px solid #37241d;background:#fffaf0}#bar i{display:block;height:100%;width:0}
+#shop{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.s{font:inherit;color:inherit;background:#fff;border:3px solid #37241d;padding:8px 2px;cursor:pointer;min-height:92px}.s:disabled{opacity:.45;cursor:default}.s.on{background:#ffe08a}
+.s canvas{width:48px;height:40px;image-rendering:pixelated;display:block;margin:0 auto 4px}.s small{display:block;font-weight:500}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;font-weight:500;white-space:nowrap}th,td{border:2px solid #d9c9b4;padding:6px 8px;text-align:left}tr.on td{background:#ffe08a}
+.c{display:inline-block;width:16px;height:16px;border:2px solid #37241d;vertical-align:-3px}
+h2{font-size:17px}p{font-weight:500;line-height:1.5}
+@media(max-width:520px){#shop{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.hic,.sq{animation:none}}
+
+#f{width:100%;height:440px;display:block;border:4px solid #37241d;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+#say{position:static;min-height:1.5em;text-align:left}
+#buy{font:inherit;color:#fff;background:#37241d;border:0;padding:12px 16px;cursor:pointer;min-height:44px}#buy:disabled{opacity:.45;cursor:default}#buy:focus-visible{outline:4px solid #2f6fd0}
+.top{flex-wrap:wrap}
+</style></head><body><main>
+<div class="box top"><div><div id="coin"></div><p id="n"></p></div><button id="buy"></button></div>
+<canvas id="f" role="img" aria-label="젖소 농장"></canvas>
+<div class="box"><p id="say" aria-live="polite"></p><div id="shop"></div></div>
+</main><script>
+const D={"grid": [".............0000.................0000........................", ".............0000.................0000........................", "...........00333300.............00333300......................", "...........00333300.............00333300......................", "...........00333333000000000000033333300......................", "...........00333333000000000000033333300......................", "...........00330000111122222220000003300......................", "....0000000003300001111222222200000033000000000...............", "....0000000003300001111222222222100000000000000...............", "..00111111110001111111122222222211110011111111100.............", "..00111111110001111111122222222111110011111111100.............", "001111111110011111111112222221111111111111111111100...........", "001111111110011111111222222221111111110011111111100...........", "001114444400011111111222222221111111110044444411100...........", "001114444400111111222222222221111111110044444411100...........", "004444440011111111222222222222111111111144444444000...........", "004444440001222222222222222222211111111144444444400...........", "..00444400012222222222222222222221111111004444000.............", "..00044400222222222222222222222221111111004444000.............", "....0000002222222222222222222222222111110000000...............", "....000022222222222222222222222222211111000000................", ".....0002222222000222222222220002222222200000000..............", ".....00022222220002222222222200022222222001111000.............", ".....000222222200022222222222000222222220011111100............", ".....0002222222000222222222220002222222200111111000...........", "....000222222222044444444444402222222222001111111000....0000..", "....0022255552224444444444444422255555220011111112000..00000..", "....0022555555244446644446644442255555220011111112000.00111100", "....0022555555244446644446644442255555220011111112000.00111100", "....0022555552244446644446644442255555200111111222000.00111100", "....0022222222244444444444444442222222200111111222000.00111100", "......000222222444444444444444422222000222111112220000000000..", "......000222222444444444444444422222000222111112220000220000..", "........00022222444444444444442222000222222222222200002200....", ".........0022222444444444444422222000222222222222200022200....", "..........000111122222222222222222002222222222222200022200....", "...........001111222222222222222222222211122222222000000......", "...........001111222222222222222222222211112222222000000......", "...........0011122222222222222222222211111122222200...........", "...........0011122222222222222222222211111112222200...........", "...........0022222277777777222222221111111222222200...........", "...........0022222277777777222222221111111222222200...........", "............000222200000000222222000000000022222200...........", ".............0044440000000022222000000000004444400............", ".............00444400....0044444000......004444400............", ".............00000000....0044444000......00000000.............", "..............00000........000000..........00000..............", "...........................000000............................."], "keys": ["line", "patch", "body", "horn", "pink", "cheek", "nost", "shade"], "base": {"line": "#37241d", "patch": "#6a5c5e", "body": "#fdf9f3", "horn": "#fdebc9", "pink": "#fecec7", "cheek": "#f9b5a7", "nost": "#d97d78", "shade": "#e1d2ca"}, "px": {"o": "#37241d", "r": "#f05460", "R": "#d63a4c", "g": "#70b862", "w": "#fff6e1", "y": "#ffd65c", "Y": "#f0b63c", "m": "#96e2c8", "M": "#70c8ac", "c": "#6e4634", "C": "#966246", "b": "#6874ce", "B": "#4e56b0"}, "hats": {"strawberry": ["....oggo....", "..ooggggoo..", ".orgrggrgro.", "orrrrrrrrrro", "orwrrwrrwrro", "orrrrrrrrrRo", ".orrwrrwrRo.", "..orrrrRRo..", "...oorRoo...", ".....oo....."], "mint": ["....oooo....", "..oommmmoo..", ".ommcmmmmmo.", ".ommmmmcmmo.", "ommcmmmmmmMo", "ommmmmcmmMMo", "omcmmmmmcMMo", ".oooooooooo."], "choco": [".oooooooooo.", "occCccoccCco", "ocCcccocCcco", "occcccocccco", "oooooooooooo", "occCccoccCco", "ocCcccocCcco", "occcccocccco", ".oooooooooo."], "banana": ["........oo..", ".......occo.", ".......oyyo.", "......oyyyo.", "oo...oyyyYo.", "oyoooyyyYo..", ".oyyyyyYYo..", "..oYYYYoo...", "...oooo....."], "blueberry": ["...oooooo...", "..obbooBBo..", ".obbowwoBBo.", ".obbbooBBBo.", "obwbbbbBBBBo", "obbbbbbBBBBo", ".obbbbBBBBo.", "..oBBBBBBo..", "...oooooo..."]}},G=D.grid,K=D.keys,B=D.base,PX=D.px,HT=D.hats;
+// 간식 추가 = 여기에 한 줄 추가
+const S=[
+{n:'건초',cost:0,patch:B.patch,body:B.body,out:'흰 우유',sell:10},
+{n:'딸기',cost:30,patch:'#f78a98',body:'#fff4f3',hat:'strawberry',out:'딸기우유',sell:20},
+{n:'민트',cost:50,patch:'#704a3a',body:'#c8f0e1',hat:'mint',out:'민트초코우유',sell:30},
+{n:'초코',cost:40,patch:'#684232',body:'#f0d9c0',hat:'choco',out:'초코우유',sell:25},
+{n:'바나나',cost:30,patch:'#facd5c',body:'#fff9de',hat:'banana',out:'바나나우유',sell:20},
+{n:'블루베리',cost:60,patch:'#8486d2',body:'#f0eefc',hat:'blueberry',out:'블루베리우유',sell:35}];
+
+const $=q=>document.querySelector(q),F=$('#f'),X=F.getContext('2d'),MAX=6,PR=[0,50,80,120,170,230];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let coin=60,held=-1,cows=[],pops=[],w=360,h=220,last=0;
+function size(){w=Math.round(F.clientWidth/2);h=Math.round(F.clientHeight/2);F.width=w;F.height=h;cows.forEach(c=>{c.x=Math.min(c.x,w-64);c.y=Math.min(c.y,h-58)})}
+function hat(c,k,ox,oy){HT[k].forEach((r,j)=>[...r].forEach((p,i)=>{if(PX[p]){c.fillStyle=PX[p];c.fillRect(ox+i,oy+j,1,1)}}))}
+function paint(c){const x=c.cv.getContext('2d');x.clearRect(0,0,62,56);G.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch=='.')return;const k=K[+ch],s=S[Math.hypot(i-19,j-28)<c.sp?c.cur:c.old];
+x.fillStyle=k=='patch'?s.patch:k=='body'?s.body:B[k];x.fillRect(i,j+8,1,1)}));const s=S[c.cur];if(s.hat&&c.sp>52)hat(x,s.hat,20,14-HT[s.hat].length)}
+function R(a,b){return a+Math.random()*(b-a)}
+function add(){const c={x:R(4,w-66),y:R(24,h-60),cur:0,old:0,sp:99,milk:R(0,50),wait:R(.3,2),flip:false,t:R(0,9),sq:0,cv:document.createElement('canvas')};c.tx=c.x;c.ty=c.y;c.cv.width=62;c.cv.height=56;paint(c);cows.push(c)}
+function say(t){$('#say').textContent=t}
+function ui(){$('#coin').textContent=coin+' 코인';$('#n').textContent='젖소 '+cows.length+' / '+MAX;const b=$('#buy'),full=cows.length>=MAX;b.textContent=full?'농장이 꽉 찼어요':'젖소 사기 '+PR[cows.length]+' 코인';b.disabled=full||coin<PR[cows.length];
+document.querySelectorAll('.s').forEach((e,i)=>{e.disabled=coin<S[i].cost;e.classList.toggle('on',i==held)})}
+function pop(c,t){pops.push({x:c.x+31,y:c.y,t,a:1.2})}
+F.onclick=e=>{const r=F.getBoundingClientRect(),px=(e.clientX-r.left-4)/2,py=(e.clientY-r.top-4)/2;
+const hit=cows.filter(c=>px>c.x&&px<c.x+62&&py>c.y-6&&py<c.y+56).sort((a,b)=>b.y-a.y);if(!hit.length)return;
+if(held>=0){const c=hit.find(c=>c.sp>52&&c.cur!=held);if(!c){say('이미 '+S[held].n+' 맛이에요');return}
+coin-=S[held].cost;c.old=c.cur;c.cur=held;c.sp=0;c.milk=0;pop(c,'딸꾹!');say(S[held].n+' 먹이기 성공! '+S[held].out+'가 나올 거예요');held=-1;ui();return}
+const c=hit.find(c=>c.milk>=100);if(!c){hit[0].sq=.3;say('아직 우유가 덜 찼어요');return}
+c.milk=0;c.sq=.3;coin+=S[c.cur].sell;pop(c,'+'+S[c.cur].sell);say(S[c.cur].out+'를 팔았어요');ui()};
+$('#buy').onclick=()=>{coin-=PR[cows.length];add();say('새 젖소가 왔어요. 간식을 먹여보세요!');ui()};
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='s';const c=document.createElement('canvas');c.width=12;c.height=10;const g=c.getContext('2d');
+if(s.hat)hat(g,s.hat,0,10-HT[s.hat].length);else{g.fillStyle='#37241d';g.fillRect(1,2,10,7);g.fillStyle='#e8c766';g.fillRect(2,3,8,5);g.fillStyle='#c0563e';g.fillRect(4,3,1,5);g.fillRect(7,3,1,5)}
+b.append(c,s.n);const m=document.createElement('small');m.textContent=s.cost?s.cost+' 코인':'무료';b.append(m);b.onclick=()=>{held=held==i?-1:i;say(held<0?'간식을 내려놨어요':s.n+'를 들었어요. 먹일 젖소를 누르세요');ui()};$('#shop').append(b)});
+function bottle(x,y,col){X.fillStyle='#37241d';X.fillRect(x+2,y,6,3);X.fillRect(x,y+3,10,12);X.fillStyle='#fffaf0';X.fillRect(x+3,y+1,4,2);X.fillRect(x+1,y+4,8,10);X.fillStyle=col;X.fillRect(x+1,y+7,8,7)}
+function frame(now){const d=Math.min(.05,(now-last)/1000);last=now;X.fillStyle='#a9d47f';X.fillRect(0,0,w,h);X.fillStyle='#93c26a';for(let i=0;i<46;i++){const a=(i*73)%w,b=(i*47)%h;X.fillRect(a,b,1,3);X.fillRect(a+2,b+1,1,2)}
+cows.forEach((a,i)=>cows.forEach((b,j)=>{if(j<=i)return;const dx=b.x-a.x||.5,dy=b.y-a.y||.5,ox=1-Math.abs(dx)/64,oy=1-Math.abs(dy)/44;if(ox>0&&oy>0){const v=40*d;if(ox*64<oy*44&&w>250){a.x-=Math.sign(dx)*v;b.x+=Math.sign(dx)*v}else{a.y-=Math.sign(dy)*v;b.y+=Math.sign(dy)*v;a.x-=Math.sign(dx)*v*.6;b.x+=Math.sign(dx)*v*.6}
+[a,b].forEach(c=>{c.x=Math.max(4,Math.min(w-66,c.x));c.y=Math.max(20,Math.min(h-60,c.y))})}}));
+cows.sort((a,b)=>a.y-b.y).forEach(c=>{let mv=false;c.t+=d;c.sq=Math.max(0,c.sq-d);
+if(c.sp<=52){c.sp+=48*d;if(c.sp>52)c.sp=99;paint(c)}else{if(c.milk<100)c.milk=Math.min(100,c.milk+17*d);
+if(!still&&c.milk<100){if(c.wait>0){c.wait-=d;if(c.wait<=0){c.tx=R(4,w-66);c.ty=R(24,h-60)}}else{const dx=c.tx-c.x,dy=c.ty-c.y,l=Math.hypot(dx,dy);if(l<1)c.wait=R(1,4);else{mv=true;c.x+=dx/l*14*d;c.y+=dy/l*14*d;if(Math.abs(dx)>2)c.flip=dx>0}}}}
+const hic=c.sp<=52&&!still?Math.abs(Math.sin(c.t*9))*5:0,bob=mv?Math.abs(Math.sin(c.t*7))*2:0,sq=c.sq>0?5:0,x=Math.round(c.x),y=Math.round(c.y-hic-bob);
+X.fillStyle='#8ab862';X.fillRect(x+10,Math.round(c.y)+53,40,4);X.save();X.imageSmoothingEnabled=false;if(c.flip){X.translate(x+62,0);X.scale(-1,1);X.drawImage(c.cv,0,y+sq,62,56-sq)}else X.drawImage(c.cv,x,y+sq,62,56-sq);X.restore()});
+cows.forEach(c=>{if(c.milk>=100)bottle(Math.round(c.x)+26,Math.round(c.y)-14+(still?0:Math.round(Math.sin(c.t*4)*2)),c.cur?(S[c.cur].n=='민트'?S[c.cur].body:S[c.cur].patch):'#ffffff')});
+pops=pops.filter(p=>(p.a-=d)>0);X.font='bold 13px sans-serif';X.textAlign='center';pops.forEach(p=>{const y=p.y-18+p.a*12;X.lineWidth=3;X.strokeStyle='#37241d';X.strokeText(p.t,p.x,y+14);X.fillStyle='#fffaf0';X.fillText(p.t,p.x,y+14)});
+requestAnimationFrame(frame)}
+addEventListener('resize',size);size();add();say('젖소 위에 우유병이 뜨면 눌러서 짜세요. 간식은 고른 다음 젖소를 누르면 먹어요.');ui();requestAnimationFrame(t=>{last=t;frame(t)});
+</script></body></html>

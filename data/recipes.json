@@ -1,0 +1,89 @@
+{
+ "success": [
+  {
+   "id": "strawchoco",
+   "name": "딸기초코우유",
+   "a": "strawberry",
+   "b": "choco",
+   "ideaCost": 5,
+   "reaction": "이건 반칙이에요.",
+   "available": 1
+  },
+  {
+   "id": "strawbanana",
+   "name": "딸바우유",
+   "a": "strawberry",
+   "b": "banana",
+   "ideaCost": 5,
+   "reaction": "아침마다 주세요.",
+   "available": 1
+  },
+  {
+   "id": "chocobanana",
+   "name": "초코바나나우유",
+   "a": "choco",
+   "b": "banana",
+   "ideaCost": 6,
+   "reaction": "축제 냄새가 나요.",
+   "available": 1
+  },
+  {
+   "id": "mintchoco",
+   "name": "더블민초우유",
+   "a": "mint",
+   "b": "choco",
+   "ideaCost": 8,
+   "reaction": "저는 찬성파예요.",
+   "available": 1
+  },
+  {
+   "id": "berryberry",
+   "name": "베리베리우유",
+   "a": "strawberry",
+   "b": "blueberry",
+   "ideaCost": 8,
+   "reaction": "혀가 보라색이 됐어요!",
+   "available": 1
+  },
+  {
+   "id": "blueyogurt",
+   "name": "블루요거트",
+   "a": "blueberry",
+   "b": "hay",
+   "ideaCost": 7,
+   "reaction": "갑자기 건강해진 기분이에요.",
+   "available": 1
+  }
+ ],
+ "hints": [
+  {
+   "has": "mint",
+   "line": "치약... 아니, 뭔가 진한 게 필요한데요."
+  },
+  {
+   "has": "blueberry",
+   "line": "담백한 거나 빨간 거랑 어울릴 것 같아요."
+  },
+  {
+   "has": "hay",
+   "line": "너무 순해요. 상큼한 게 하나 있으면..."
+  }
+ ],
+ "faint": [
+  [
+   "mint",
+   "banana"
+  ],
+  [
+   "mint",
+   "strawberry"
+  ]
+ ],
+ "note": "success와 faint에 없는 조합은 갸우뚱. 맛보기 = 아이디어 tryIdeas + 고른 우유 1개씩. 별 올리기 = 아이디어 ideaCost + 재료 1개씩. 메뉴 값 = 두 재료 매점값 합 × (priceBase + 별 × priceStar)",
+ "tryIdeas": 3,
+ "maxStars": 5,
+ "priceBase": 1.2,
+ "priceStar": 0.15,
+ "halfHint": "{name}는 좋은데요… 같이 넣은 게 아쉬워요.",
+ "plainHint": "음… 둘이 서로 모르는 사이 같아요."
+}

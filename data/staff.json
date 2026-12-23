@@ -1,0 +1,6 @@
+[
+  {"id": "pig", "name": "꿀꿀 인턴", "animal": "돼지", "role": "메뉴 시식", "speed": 2, "skill": 5, "kindness": 3, "salary": 0, "line": "훔친 게 아니라 시식이에요.", "available": 1},
+  {"id": "tit", "name": "뱁새 삼남매", "animal": "뱁새", "role": "자동 수확", "speed": 5, "skill": 2, "kindness": 4, "salary": 80, "line": "셋이서 한 병은 들어요!", "available": 2},
+  {"id": "snail", "name": "달팽 기사", "animal": "달팽이", "role": "납품 배달", "speed": 1, "skill": 4, "kindness": 5, "salary": 40, "line": "어제 출발했어요.", "available": 2},
+  {"id": "raccoon", "name": "너 실장", "animal": "너구리", "role": "홍보", "speed": 4, "skill": 3, "kindness": 2, "salary": 120, "line": "전단지에 제 얼굴을 넣었습니다.", "available": 2}
+]

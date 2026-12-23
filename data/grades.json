@@ -1,0 +1,83 @@
+{
+  "note": "농장 등급 사다리: 성취를 채워야 오름 (경험치 레벨은 시간과 판매로 오르는 짧은 성장, data/levels.json). need: level=목장 레벨, earned=지금까지 번 코인, has=지어 둔 시설, flavors=짜 본 우유 맛 수(평생), hearts=받은 하트 합, menus=만든 메뉴 수, menuStar=별이 이만큼인 메뉴 하나, cows=젖소 수, contestTop=대회 이 등수 안 한 번, contestWins=대회 1등 횟수.",
+  "grades": [
+    {
+      "grade": 1,
+      "name": "낡은 목장",
+      "need": {},
+      "unlocks": []
+    },
+    {
+      "grade": 2,
+      "name": "동네 목장",
+      "need": {
+        "level": 5,
+        "earned": 1500,
+        "has": "stall",
+        "flavors": 3
+      },
+      "unlocks": [
+        "barn2"
+      ],
+      "text": "낡은 축사를 고칠 수 있어요. (짓기 → 새 축사)"
+    },
+    {
+      "grade": 3,
+      "name": "소문난 목장",
+      "need": {
+        "level": 10,
+        "earned": 4000,
+        "flavors": 4,
+        "menus": 2,
+        "hearts": 15,
+        "contestTop": 3
+      },
+      "unlocks": [
+        "land",
+        "photozone",
+        "windmill"
+      ],
+      "text": "땅을 넓힐 수 있어요. 포토존과 풍차도 지을 수 있어요."
+    },
+    {
+      "grade": 4,
+      "name": "마을 명물",
+      "need": {
+        "level": 18,
+        "earned": 10000,
+        "menus": 4,
+        "menuStar": 3,
+        "cows": 4,
+        "contestWins": 1
+      },
+      "unlocks": [
+        "cafe"
+      ],
+      "text": "손님 3명을 한꺼번에 받는 디저트 카페를 지을 수 있어요."
+    },
+    {
+      "grade": 5,
+      "name": "제일 알록달록한 목장",
+      "need": {
+        "level": 25,
+        "earned": 25000,
+        "flavors": 6,
+        "menus": 6,
+        "hearts": 80,
+        "contestWins": 3
+      },
+      "unlocks": [
+        "fountain"
+      ],
+      "text": "할아버지와의 약속을 지켰어요! 분수대를 지을 수 있어요."
+    }
+  ],
+  "land": {
+    "grade": 3,
+    "cost": 1000,
+    "addRows": 1,
+    "maxRows": 9,
+    "name": "땅 넓히기",
+    "effect": "농장 위쪽으로 1줄(6칸) 넓어짐"
+  }
+}

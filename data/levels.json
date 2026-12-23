@@ -1,0 +1,35 @@
+{
+  "note": "목장 레벨(경험치). 시간과 판매로 자주 오르는 짧은 성장. 다음 레벨까지 = base + step × (지금 레벨 - 1). 벌면 coinsPerXp코인마다 1. 레벨이 오르면 선물이 아이디어 → 간식 → 코인 순으로 돎",
+  "xp": {
+    "perWeek": 3,
+    "coinsPerXp": 5,
+    "milk": 1,
+    "heart": 2,
+    "newMenu": 10,
+    "task": 5
+  },
+  "need": {
+    "base": 30,
+    "step": 15
+  },
+  "maxLevel": 50,
+  "rewards": {
+    "ideas": {
+      "base": 1,
+      "perLevels": 4
+    },
+    "snack": {
+      "amount": 2,
+      "snacks": [
+        "banana",
+        "choco",
+        "mint",
+        "strawberry",
+        "blueberry"
+      ]
+    },
+    "coins": {
+      "perLevel": 20
+    }
+  }
+}

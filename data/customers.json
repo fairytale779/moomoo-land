@@ -1,0 +1,7 @@
+[
+  {"id":"kid","name":"동네 꼬마","likes":["strawberry","banana"],"budget":40,"line":"어, 딸기 들었네.","unlock":"시작","available":1,"sprite":"kid"},
+  {"id":"granny","name":"할머니","likes":["hay","choco"],"budget":60,"line":"소가 파랗네. 건강한갑다.","unlock":"시작","available":1,"sprite":"granny"},
+  {"id":"worker","name":"직장인","likes":["mint","blueberry"],"budget":90,"line":"초록 소면 어때요. 카페인만 있으면 됩니다.","unlock":"꼬마 하트 5개 (단골 레벨은 2차, 그 전엔 needs로 대신)","available":1,"sprite":"worker","needs":{"kid":5}},
+  {"id":"influencer","name":"인플루언서","likes":["strawberry","cottoncandy"],"budget":160,"line":"젖소님, 왼쪽 얼굴이 더 예쁘세요.","unlock":"포토존 설치","available":2,"sprite":"influencer"},
+  {"id":"critic","name":"미식 평론가","likes":["matcha","honey"],"budget":300,"line":"음... 음메한 맛이군요.","unlock":"계절 대회 3위 이상","available":2,"sprite":"critic"}
+]

@@ -1,0 +1,40 @@
+{
+  "coins": 500,
+  "note": "게임을 처음 시작할 때 값. 숫자는 임시. layout은 처음 깔려 있는 시설. 입구 길은 대문(2번 칸) 위로 3칸. 처음 깔려 있는 시설 (칸 위치 c=가로, r=세로, 6×8칸). 손님은 customerEverySeconds(게임 초)마다 오고 한 번에 maxCustomers명까지. 납품 상자는 대문 바로 안쪽 오른쪽(3,7). plentyMilk: 창고에 우유가 이만큼 쌓이면 매점 이야기가 나옴.",
+  "customerEverySeconds": 20,
+  "maxCustomers": 3,
+  "serveSeconds": 2,
+  "layout": [
+    {
+      "id": "barn",
+      "c": 0,
+      "r": 0
+    },
+    {
+      "id": "crate",
+      "c": 3,
+      "r": 7
+    },
+    {
+      "id": "berryfield",
+      "c": 4,
+      "r": 0
+    },
+    {
+      "id": "path",
+      "c": 2,
+      "r": 5
+    },
+    {
+      "id": "path",
+      "c": 2,
+      "r": 6
+    },
+    {
+      "id": "path",
+      "c": 2,
+      "r": 7
+    }
+  ],
+  "plentyMilk": 5
+}

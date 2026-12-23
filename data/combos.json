@@ -1,0 +1,7 @@
+[
+  {"id": "berrydate", "name": "딸기 데이트 코스", "needs": ["berryfield", "bench", "flower"], "radius": 2, "effect": "만족 +10", "available": 2},
+  {"id": "milkbreak", "name": "우유 한 잔의 여유", "needs": ["stall", "bench"], "radius": 1, "effect": "만족 +10", "available": 2},
+  {"id": "moomodel", "name": "젖소 화보 촬영장", "needs": ["barn", "photozone", "flower"], "radius": 2, "effect": "만족 +10, 매력 성장 증가", "available": 2},
+  {"id": "windycafe", "name": "바람 부는 카페", "needs": ["windmill", "cafe"], "radius": 2, "effect": "만족 +10", "available": 2},
+  {"id": "eggmorning", "name": "꼬끼오 모닝콜", "needs": ["coop", "cafe"], "radius": 2, "effect": "만족 +10, 알 메뉴 가격 증가", "available": 2}
+]

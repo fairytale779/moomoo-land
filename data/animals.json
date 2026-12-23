@@ -1,0 +1,5 @@
+[
+  {"id": "cow", "name": "젖소", "price": 150, "basePrice": 10, "harvestSeconds": 20, "product": "우유", "sprite": "cow_base", "available": 1},
+  {"id": "chicken", "name": "닭", "price": 250, "basePrice": 8, "harvestSeconds": 12, "product": "알", "sprite": null, "available": 2},
+  {"id": "sheep", "name": "양", "price": 500, "basePrice": 30, "harvestSeconds": 40, "product": "털실", "sprite": null, "available": 2}
+]

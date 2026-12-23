@@ -1,0 +1,20 @@
+{
+  "note": "할아버지가 매달 1일에 보내는 엽서 숙제. plan 순서대로 3개씩 나오고, 한 바퀴 돌 때마다 n이 plus만큼 커짐(max까지). type: flavors=이번 달 짠 우유 색 가짓수, customers=산 손님 수, earn=매점+납품으로 번 코인, hearts=받은 하트, feeds=간식 먹인 횟수(건초 포함), builds=지은 시설 수(길 빼고), milked=짠 우유 수. 숙제 하나 끝내면 rewardCoins, 셋 다 끝내면 bonus.",
+  "rewardCoins": 40,
+  "bonus": { "coins": 100, "snacks": ["choco", "banana", "mint", "strawberry", "blueberry"] },
+  "tasks": {
+    "colors": { "text": "서로 다른 색 우유 {n}가지 짜기", "type": "flavors", "n": 2, "plus": 1, "max": 5 },
+    "guests": { "text": "손님 {n}명에게 팔기", "type": "customers", "n": 4, "plus": 2 },
+    "earn": { "text": "한 달에 {n}코인 벌기", "type": "earn", "n": 150, "plus": 60 },
+    "hearts": { "text": "하트 {n}개 받기", "type": "hearts", "n": 2, "plus": 1 },
+    "feed": { "text": "간식 {n}번 먹이기", "type": "feeds", "n": 3, "plus": 1 },
+    "build": { "text": "시설 {n}개 짓기 (길 빼고)", "type": "builds", "n": 1, "plus": 0 },
+    "milk": { "text": "우유 {n}개 짜기", "type": "milked", "n": 6, "plus": 2 }
+  },
+  "plan": [
+    ["colors", "guests", "earn"],
+    ["feed", "hearts", "build"],
+    ["milk", "guests", "colors"],
+    ["earn", "hearts", "feed"]
+  ]
+}

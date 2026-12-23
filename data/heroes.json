@@ -1,0 +1,4 @@
+[
+  { "id": "boy", "name": "남자아이", "sprite": "hero", "color": "#6c9be0" },
+  { "id": "girl", "name": "여자아이", "sprite": "girl", "color": "#f78a98" }
+]
