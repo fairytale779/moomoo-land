@@ -3,7 +3,7 @@
   {"id":"barn","name":"축사","w":2,"h":2,"cost":200,"effect":"동물 3마리 수용","capacity":3,"available":1,"sprite":"barn_old","label":"축사 (창고)"},
   {"id":"barn2","name":"새 축사","w":2,"h":2,"cost":500,"effect":"낡은 축사를 고침. 동물 5마리 수용","capacity":5,"available":1,"grade":2,"upgradeOf":"barn","sprite":"barn_new","label":"새 축사 (창고)","removable":false},
   {"id":"stall","name":"우유 매점","w":2,"h":1,"cost":300,"effect":"창고 우유를 손님에게 제값에 팖. 손님 1명씩 응대","available":1,"sprite":"stall","sells":true,"serveAtOnce":1},
-  {"id":"lab","name":"연구실","w":2,"h":2,"cost":400,"effect":"메뉴 개발. 돼지 인턴 근무지","available":1,"buildable":false,"note":"5단계(메뉴 개발)에서 열림"},
+  {"id":"lab","name":"연구실","w":2,"h":2,"cost":400,"effect":"메뉴 개발. 돼지 인턴 근무지","available":1,"needs":"pig","once":true,"lab":true,"sprite":"lab","label":"연구실","note":"꿀꿀 인턴이 온 뒤 짓기 목록에 나옴. 지어야 메뉴 개발이 열림(GAME_SPEC 6-3). 하나만"},
   {"id":"crate","name":"납품 상자","w":1,"h":1,"cost":0,"effect":"넣어 두면 마을 우유 수레가 가져가고 반값을 줌. 대문 옆에 처음부터 1개 있음","available":1,"buildable":false,"removable":false,"sprite":"crate"},
   {"id":"berryfield","name":"딸기밭","w":2,"h":1,"cost":180,"effect":"1달마다 딸기 2개","grows":"strawberry","amount":2,"available":1,"sprite":"berryfield_3"},
   {"id":"bench","name":"벤치","w":1,"h":1,"cost":40,"effect":"근처 매점에서 기다리는 불만이 절반","available":1,"sprite":"bench","waitFactor":0.5,"range":2},

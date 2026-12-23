@@ -10,6 +10,7 @@ import { checkGrade } from '../core/grade';
 import { rewardFor } from '../core/level';
 import { monthNow, updatePostcard } from '../core/postcard';
 import { snack, story } from '../core/data';
+import { hasLab } from '../core/farm';
 import type { Ui } from '../ui/ui';
 import { FREE_SNACK, start } from '../core/data';
 import type { Music, Sfx } from '../ui/music';
@@ -97,7 +98,7 @@ export class Ctx {
         s.pig = true;
         this.storyRunning = false;
         this.ui.setLocked(this.locked());
-        this.ui.pulseMenu('menu');
+        this.ui.pulseMenu(hasLab(s) ? 'menu' : 'build');
       });
       return;
     }

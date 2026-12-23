@@ -2,7 +2,8 @@ import { addEarned } from './level';
 // 계절 우유 대회 (GAME_SPEC 6-7). 숫자는 data/contests.json.
 import { SECONDS_PER_WEEK, WEEKS_PER_MONTH } from './clock';
 import type { Season } from './data';
-import { contests, snack } from './data';
+import { contests, recipe, snack } from './data';
+import { partsOf } from './customers';
 import type { ContestNow, GameState } from './state';
 
 const MONTH_SECONDS = SECONDS_PER_WEEK * WEEKS_PER_MONTH;
@@ -42,10 +43,14 @@ const avg = (state: GameState, k: 'taste' | 'charm') =>
 
 /** 우유 하나를 냈을 때 점수 = 간식 배율 × milkScore + 맛 평균 + 매력 평균 ÷ 2 + 심사 기준 맛이면 themeBonus */
 export function entryScore(state: GameState, key: string, month: number): { score: number; themed: boolean } {
-  const flavor = key.split('.')[1];
+  const [kind, id] = key.split('.');
   const season = seasonOf(month);
-  const themed = !!season?.likes.includes(flavor);
-  const score = Math.round(snack(flavor).priceMult * contests.milkScore + avg(state, 'taste') + avg(state, 'charm') / 2 + (themed ? contests.themeBonus : 0));
+  // 메뉴면 두 재료 배율 평균 + 메뉴 점수 + 별 점수 (GAME_SPEC 6-7: 맛 + 별 + 매력 + 심사 기준)
+  const flavors = kind === 'menu' ? [recipe(id).a, recipe(id).b] : [id];
+  const themed = flavors.some((f) => !!season?.likes.includes(f));
+  const base = (flavors.reduce((a, f) => a + snack(f).priceMult, 0) / flavors.length) * contests.milkScore;
+  const menu = kind === 'menu' ? contests.menuBonus + (state.menus[id] ?? 1) * contests.starScore : 0;
+  const score = Math.round(base + menu + avg(state, 'taste') + avg(state, 'charm') / 2 + (themed ? contests.themeBonus : 0));
   return { score, themed };
 }
 
@@ -55,10 +60,15 @@ export interface ContestEntry {
   me: boolean;
 }
 
-/** 대회에 우유 하나를 냄. 창고에서 하나 빠지고, 순위와 상금이 나옴 */
+/** 지금 낼 수 있는지 (메뉴면 재료 두 개가 다 있어야 함) */
+export function canEnter(state: GameState, key: string): boolean {
+  return partsOf(key).every((k) => (state.products[k] ?? 0) > 0);
+}
+
+/** 대회에 우유나 메뉴 하나를 냄. 창고에서 빠지고(메뉴면 재료 두 개), 순위와 상금이 나옴 */
 export function enterContest(state: GameState, key: string): { table: ContestEntry[]; rank: number; prize: number; themed: boolean } | null {
   const c = state.contest;
-  if (!c || c.entered || (state.products[key] ?? 0) <= 0) return null;
+  if (!c || c.entered || !canEnter(state, key)) return null;
   const k = contestNumber(c.month);
   const { score, themed } = entryScore(state, key, c.month);
   const table: ContestEntry[] = [
@@ -69,8 +79,10 @@ export function enterContest(state: GameState, key: string): { table: ContestEnt
   table.sort((a, b) => b.score - a.score || Number(b.me) - Number(a.me));
   const rank = table.findIndex((e) => e.me) + 1;
   const prize = contests.prizes[rank - 1] ?? 0;
-  state.products[key]--;
-  if (state.products[key] <= 0) delete state.products[key];
+  for (const k of partsOf(key)) {
+    state.products[k]--;
+    if (state.products[k] <= 0) delete state.products[k];
+  }
   state.coins += prize;
   state.ledger.prize += prize;
   addEarned(state, prize);

@@ -25,6 +25,17 @@ export function buildList(): Building[] {
   return buildings.filter((b) => isOpen(b) && b.buildable !== false);
 }
 
+/** 연구실이 있는지 (있어야 메뉴 개발) */
+export function hasLab(state: GameState): boolean {
+  return state.placed.some((p) => building(p.id).lab);
+}
+
+/** 짓기 목록에서 아직 안 보이는지: 인턴이 오기 전, 하나만 짓는 걸 이미 지음 */
+export function hiddenInBuildList(state: GameState, b: Building): boolean {
+  if (b.needs === 'pig' && !state.pig) return true;
+  return !!b.once && state.placed.some((p) => p.id === b.id);
+}
+
 /** 농장 등급이 모자라 아직 못 짓는지 */
 export function lockedByGrade(state: GameState, b: Building): boolean {
   return (b.grade ?? 1) > (state.grade ?? 1);
@@ -75,7 +86,7 @@ export function canPlace(state: GameState, id: string, c: number, r: number, ign
 /** 짓기. 코인이 모자라거나 자리가 없으면 null */
 export function placeBuilding(state: GameState, id: string, c: number, r: number): Placed | null {
   const b = building(id);
-  if (state.coins < b.cost || lockedByGrade(state, b) || !canPlace(state, id, c, r)) return null;
+  if (state.coins < b.cost || lockedByGrade(state, b) || hiddenInBuildList(state, b) || !canPlace(state, id, c, r)) return null;
   state.coins -= b.cost;
   state.ledger.spent += b.cost;
   if (id !== 'path') state.ledger.builds++;

@@ -1,5 +1,6 @@
 // 목표 창들: 할 일 줄을 누르면 뜨는 목표, 할아버지 엽서, 우유 대회.
 import { contests, snack } from '../core/data';
+import { sellableMenus } from '../core/customers';
 import { enterContest, entryScore, nextContestMonth, seasonOf, weeksUntil } from '../core/contest';
 import { RETURN_MONTH, bonusSnack, monthNow, taskProgress, taskText } from '../core/postcard';
 import { productName } from '../core/rules';
@@ -9,6 +10,7 @@ import type { Ctx } from '../scenes/ctx';
 import { gradeInfo, needRows, nextGrade, topGrade } from '../core/grade';
 import type { Grade } from '../core/data';
 import { building, grades } from '../core/data';
+import { hasLab } from '../core/farm';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -60,6 +62,7 @@ export function freeGoalLine(state: GameState): string {
     const m = nextContestMonth(state);
     if (m < RETURN_MONTH) parts.push(`${seasonOf(m)!.name}까지 ${weeksUntil(state, m)}주`);
   }
+  if (state.pig && !hasLab(state)) parts.unshift('짓기에서 꿀꿀 인턴의 연구실을 지어요');
   parts.unshift(`★${state.grade ?? 1}`);
   return live ? parts.join(' · ') : `${parts.join(' · ')} (눌러서 보기)`;
 }
@@ -133,15 +136,19 @@ export function openContest(ctx: Ctx, onClose?: () => void) {
   const body = document.createElement('div');
   const likes = season.likes.map((id) => esc(snack(id).productName ?? `${snack(id).name}우유`)).join(', ');
   body.innerHTML = `<p>마을 광장에서 <b>${esc(season.name)}</b>가 열렸어요!<br/><span class="muted small">심사 기준: ${esc(season.theme)} · ${likes}면 +${contests.themeBonus}점<br/>젖소들의 맛, 매력 능력치도 점수에 들어가요.</span></p>
-    <div class="sub-title">낼 우유를 하나 골라요 (창고에서 1개 빠져요)</div>`;
-  const items = Object.entries(s.products).filter(([, n]) => n > 0);
+    <div class="sub-title">낼 우유나 메뉴를 하나 골라요</div><p class="muted small">우유는 1개, 메뉴는 재료 우유 2개가 빠져요. 메뉴는 별이 높을수록 점수가 올라요.</p>`;
+  const items: [string, number][] = [
+    ...sellableMenus(s).map((id) => [`menu.${id}`, s.menus[id]] as [string, number]),
+    ...Object.entries(s.products).filter(([, n]) => n > 0),
+  ];
   let p: { close: () => void };
   if (!items.length) body.insertAdjacentHTML('beforeend', '<p class="warn small">창고에 우유가 없어요. 이번 달 안에 짜 와서 다시 나가요. (위 할 일 줄을 누르면 돼요)</p>');
   for (const [key, n] of items) {
     const b = document.createElement('button');
     b.className = 'list-btn';
-    const themed = entryScore(s, key, c.month).themed;
-    b.innerHTML = `<b>${esc(productName(key))} ×${n}</b><span class="muted">${themed ? '심사 기준 맛! ' : ''}내기</span>`;
+    const { themed, score } = entryScore(s, key, c.month);
+    const isMenu = key.startsWith('menu.');
+    b.innerHTML = `<b>${esc(productName(key))} ${isMenu ? '★'.repeat(n) : `×${n}`}</b><span class="muted">예상 ${score}점</span><span class="muted">${themed ? '심사 기준 맛! ' : ''}내기</span>`;
     b.addEventListener('click', () => {
       const r = enterContest(s, key);
       p.close();

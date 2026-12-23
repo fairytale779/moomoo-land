@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { animalKind, building, customer, hero, start } from '../core/data';
 import type { Customer } from '../core/data';
+import { openMenuLab } from '../ui/menu';
 import { customerPool, serve } from '../core/customers';
 import { canPlace, cellsOf, charmMultAt, COLS, ENTRANCE_COL, isPath, moveBuilding, placeBuilding, placedAt, refundOf, removeBuilding, routeTo, rowsOf, shopsOf, visitBonus, waitFactorAt } from '../core/farm';
 import { collectField, harvest, productName } from '../core/rules';
@@ -231,6 +232,7 @@ export class FarmScene extends Phaser.Scene {
         });
       else if (b.grows) this.tapField(p);
       else if (b.sells) openStall(this.ctx, !!routeTo(this.ctx.state, p), p.id);
+      else if (b.lab) openMenuLab(this.ctx);
       else ui.toast(`${b.name}: ${b.effect}`, 2000);
     });
   }
@@ -461,6 +463,10 @@ export class FarmScene extends Phaser.Scene {
     this.ctx.sfx('build');
     this.drawPlaced();
     this.ctx.emit(`build:${m.id}`);
+    if (b.lab) {
+      this.ctx.ui.toast('연구실 완성! 아래 메뉴 버튼이나 연구실을 눌러 메뉴를 만들어요.', 2600);
+      this.ctx.ui.pulseMenu('menu');
+    }
     this.checkRoutes();
     // 길은 이어서 깔 수 있게 계속, 다른 건 한 번 놓으면 끝
     if (m.id === 'path') this.startMode({ kind: 'new', id: 'path' });
@@ -620,7 +626,7 @@ export class FarmScene extends Phaser.Scene {
         const key = this.textureOf(p);
         if (img.texture.key !== key) img.setTexture(key);
         ui.label(`b-${p.uid}`, p.ready ? `${b.name} · 수확!` : b.name, img.x, FY + (p.r + b.h) * TILE + 10, p.ready ? 'tag ready' : 'tag');
-      } else if (b.capacity || b.sells || p.id === 'crate' || !this.textures.exists(b.sprite ?? '')) {
+      } else if (b.capacity || b.sells || b.lab || p.id === 'crate' || !this.textures.exists(b.sprite ?? '')) {
         ui.label(`b-${p.uid}`, b.label ?? b.name, img.x, FY + p.r * TILE + (b.h > 1 ? 22 : 12));
       }
     }

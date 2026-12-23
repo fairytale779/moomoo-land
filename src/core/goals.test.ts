@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SECONDS_PER_WEEK, WEEKS_PER_MONTH } from './clock';
 import { contests, postcards } from './data';
-import { contestFor, contestNumber, enterContest, entryScore, nextContestMonth, seasonOf, weeksUntil } from './contest';
+import { canEnter, contestFor, contestNumber, enterContest, entryScore, nextContestMonth, seasonOf, weeksUntil } from './contest';
 import { makePostcard, updatePostcard } from './postcard';
 import { advance, feed, harvest } from './rules';
 import { loadGame } from './save';
@@ -111,6 +111,27 @@ describe('계절 우유 대회 (GAME_SPEC 6-7)', () => {
     // 한 대회에 한 번만
     state.products['cow.mint'] = 1;
     expect(enterContest(state, 'cow.mint')).toBeNull();
+  });
+  it('대표 메뉴를 내면 재료 두 개가 빠지고, 별이 높을수록 점수가 높음', () => {
+    const { state } = game();
+    state.contest = contestFor(5);
+    state.menus.strawchoco = 1;
+    state.products['cow.strawberry'] = 1;
+    // 재료가 하나 모자라면 못 냄
+    expect(canEnter(state, 'menu.strawchoco')).toBe(false);
+    expect(enterContest(state, 'menu.strawchoco')).toBeNull();
+    state.products['cow.choco'] = 1;
+    const one = entryScore(state, 'menu.strawchoco', 5).score;
+    state.menus.strawchoco = 3;
+    const three = entryScore(state, 'menu.strawchoco', 5).score;
+    expect(three - one).toBe(2 * contests.starScore);
+    // 같은 맛 우유 하나보다 메뉴가 점수가 높음
+    expect(one).toBeGreaterThan(entryScore(state, 'cow.choco', 5).score);
+    const r = enterContest(state, 'menu.strawchoco')!;
+    expect(r).not.toBeNull();
+    expect(state.products['cow.strawberry']).toBeUndefined();
+    expect(state.products['cow.choco']).toBeUndefined();
+    expect(state.contests[0].entry).toBe('menu.strawchoco');
   });
   it('뒤 대회일수록 라이벌이 강해짐', () => {
     expect(contestNumber(5)).toBe(0);

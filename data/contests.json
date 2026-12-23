@@ -1,8 +1,10 @@
 {
-  "note": "계절 우유 대회 (GAME_SPEC 6-7). 3·6·9·12월 1일에 광장에서 열리고 그달 안에 우유 하나를 냄. 첫 대회는 1년 차 6월(firstMonth: 0부터 센 달 번호 5). 점수 = 우유 점수(간식 배율 × milkScore) + 동물 맛 평균 + 동물 매력 평균 ÷ 2 + 심사 기준 맛이면 themeBonus. 라이벌 점수 = base + grow × (몇 번째 대회). 상금은 1~4등.",
+  "note": "계절 우유 대회 (GAME_SPEC 6-7). 3·6·9·12월 1일에 광장에서 열리고 그달 안에 우유 하나를 냄. 첫 대회는 1년 차 6월(firstMonth: 0부터 센 달 번호 5). 점수 = 우유 점수(간식 배율 × milkScore) + 동물 맛 평균 + 동물 매력 평균 ÷ 2 + 심사 기준 맛이면 themeBonus. 메뉴(꿀꿀 인턴이 만든 것)를 내면 두 재료 배율 평균 × milkScore + menuBonus + 별 × starScore, 재료 중 하나라도 심사 기준 맛이면 themeBonus. 메뉴를 내면 창고 재료 두 개가 빠짐. 라이벌 점수 = base + grow × (몇 번째 대회). 상금은 1~4등.",
   "firstMonth": 5,
   "milkScore": 10,
   "themeBonus": 25,
+  "menuBonus": 8,
+  "starScore": 3,
   "seasons": {
     "3": { "name": "봄 우유 대회", "theme": "산뜻한 맛", "likes": ["strawberry", "banana"] },
     "6": { "name": "여름 우유 대회", "theme": "시원한 맛", "likes": ["mint", "blueberry", "hay"] },

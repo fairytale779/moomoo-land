@@ -64,6 +64,12 @@ export interface Building {
   moodPerWeek?: number;
   /** 이 농장 등급부터 지을 수 있음 */
   grade?: number;
+  /** 'pig'면 꿀꿀 인턴이 온 뒤에 짓기 목록에 나옴 */
+  needs?: 'pig';
+  /** 농장에 하나만 */
+  once?: boolean;
+  /** 연구실: 있어야 메뉴 개발이 열림 */
+  lab?: boolean;
   /** 이 시설을 고쳐서 만듦 (새 축사 ← 축사). 놓지 않고 그 자리에서 바뀜 */
   upgradeOf?: string;
   /** 창고 우유를 파는 가게 (매점, 카페). 손님이 길로 찾아옴 */
@@ -188,6 +194,9 @@ export const contests = contestsRaw as {
   firstMonth: number;
   milkScore: number;
   themeBonus: number;
+  /** 메뉴를 내면 더하는 점수, 메뉴 별 하나당 점수 */
+  menuBonus: number;
+  starScore: number;
   seasons: Record<string, Season>;
   rivals: { name: string; base: number; grow: number }[];
   prizes: number[];

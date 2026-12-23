@@ -2,6 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { customer, recipe, recipes } from './data';
 import { choose, menuPrice, serve, stallPrice } from './customers';
 import { judge, pairKey, starUp, tryMenu } from './menu';
+import { building } from './data';
+import { hasLab, hiddenInBuildList, placeBuilding } from './farm';
+
+describe('연구실 (GAME_SPEC 6-3)', () => {
+  it('꿀꿀 인턴이 온 뒤에만 짓기에 나오고, 하나만 지어짐', () => {
+    const s = newGameState();
+    s.coins = 5000;
+    const lab = building('lab');
+    expect(hiddenInBuildList(s, lab)).toBe(true);
+    expect(placeBuilding(s, 'lab', 0, 3)).toBeNull();
+    s.pig = true;
+    expect(hiddenInBuildList(s, lab)).toBe(false);
+    expect(hasLab(s)).toBe(false);
+    expect(placeBuilding(s, 'lab', 0, 3)).not.toBeNull();
+    expect(hasLab(s)).toBe(true);
+    expect(hiddenInBuildList(s, lab)).toBe(true);
+    expect(placeBuilding(s, 'lab', 4, 3)).toBeNull();
+  });
+});
 import { productName } from './rules';
 import { loadGame } from './save';
 import { SAVE_VERSION, newGameState } from './state';

@@ -11,7 +11,7 @@ import {
   sellToCrate,
 } from '../core/rules';
 import type { Animal, Report } from '../core/state';
-import { buildList, barnCapacity, COLS, expandLand, lockedByGrade, rowsOf, upgradeBuilding } from '../core/farm';
+import { buildList, barnCapacity, COLS, expandLand, hiddenInBuildList, lockedByGrade, rowsOf, upgradeBuilding } from '../core/farm';
 import { gradeInfo } from '../core/grade';
 import { stallPrice, menuPrice, sellableMenus } from '../core/customers';
 import type { Ctx } from '../scenes/ctx';
@@ -248,6 +248,7 @@ export function openBuildList(ctx: Ctx, onPick: (id: string | null) => void, mor
     grid.appendChild(el);
   };
   for (const b of buildList()) {
+    if (hiddenInBuildList(s, b)) continue;
     const lock = lockedByGrade(s, b) ? b.grade! : null;
     if (b.upgradeOf) {
       // 고칠 게 없으면 (이미 고쳤으면) 안 보임

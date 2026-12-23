@@ -4,6 +4,8 @@ import Phaser from 'phaser';
 import './ui/style.css';
 import { Clock } from './core/clock';
 import { clearSave, loadGame, saveGame } from './core/save';
+import { building } from './core/data';
+import { hasLab } from './core/farm';
 import { BootScene } from './scenes/BootScene';
 import { Ctx } from './scenes/ctx';
 import { FarmScene } from './scenes/FarmScene';
@@ -77,6 +79,7 @@ ui.onMenu = (id) => {
     }
     case 'menu':
       if (!state.pig) return ui.toast('메뉴 개발: 1년 차 4월에 열려요');
+      if (!hasLab(state)) return ui.toast(`꿀꿀 인턴의 연구실을 먼저 지어요 (짓기 → 연구실 ${building('lab').cost}코인)`, 2400);
       ui.pulseMenu(null);
       return openMenuLab(ctx);
     case 'staff':
