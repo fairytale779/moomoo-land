@@ -646,18 +646,18 @@ html, body {
 /* ---------- 메뉴 개발 ---------- */
 .pig-row { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
 .pig { position: relative; width: 72px; height: 56px; flex: none; }
-.pig img { width: 72px; image-rendering: pixelated; transform-origin: 50% 90%; }
+.pig img { width: 72px; height: 56px; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; transform-origin: 50% 90%; }
 .pig-say { flex: 1; padding: 6px 8px; background: #fff; border: 2px solid #37241d; border-radius: 8px; font-size: 12px; line-height: 1.45; }
 .pig.chew img { animation: pig-chew 0.25s steps(2) infinite; }
 .pig.yay img { animation: pig-hop 0.4s ease-out 3; }
-.pig.hmm img { transform: rotate(-14deg); transition: transform 0.2s; }
-.pig.faint img { transform: rotate(90deg) translateX(10px); transition: transform 0.35s; filter: saturate(0.6); }
+/* 반짝, 갸우뚱, 기절은 표정 그림이 따로 있음 (pig_yay, pig_hmm, pig_faint) */
+.pig.hmm img { animation: pig-tilt 0.5s ease-out 1; }
+.pig.faint img { animation: pig-drop 0.35s ease-out 1; }
 .pig-fx { position: absolute; right: -4px; top: -6px; font-size: 16px; font-weight: 700; }
-.pig.yay .pig-fx::after { content: '✦ ✧'; color: #e8a53a; }
-.pig.hmm .pig-fx::after { content: '?'; color: #8486d2; font-size: 20px; }
-.pig.faint .pig-fx::after { content: '@ @'; color: #7a6a6a; }
 .pig.chew .pig-fx::after { content: '…'; }
 @keyframes pig-chew { 0% { transform: translateY(0); } 100% { transform: translateY(-2px) scaleX(1.04); } }
+@keyframes pig-tilt { 0% { transform: rotate(0); } 50% { transform: rotate(-10deg); } 100% { transform: rotate(0); } }
+@keyframes pig-drop { 0% { transform: translateY(-6px); } 60% { transform: translateY(2px); } 100% { transform: translateY(0); } }
 @keyframes pig-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .lab-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .chip { min-height: 44px; padding: 4px 10px; border: 2px solid #37241d; border-radius: 16px; background: #fdf9f3; font: inherit; font-size: 12px; }

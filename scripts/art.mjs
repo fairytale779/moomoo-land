@@ -87,6 +87,15 @@ const LIST = [
   { name: 'path', src: '픽셀 아트 흙길 타일 텍스처.png', w: 48, h: 48, bg: 'none', fill: true },
   { name: 'bench', src: '하트 장식 정원 벤치-1.png', w: 46, h: 40, bg: 'white', box: [48, 40] },
   { name: 'flowerbed', src: '파스텔 꽃밭 울타리 픽셀 아트-2.png', w: 46, h: 40, bg: 'white', box: [48, 40] },
+  // 등급 시설, 연구실 (2×2칸 = 96×96, 위로 조금 넘쳐도 됨)
+  { name: 'barn_new', src: '아늑한 농장 헛간과 풍향계.png', w: 104, h: 104, bg: 'white' },
+  { name: 'lab', src: '분홍 지붕의 아늑한 포션 상점.png', w: 100, h: 100, bg: 'white' },
+  { name: 'windmill', src: '파스텔 하트 풍차와 딸기 바구니.png', w: 100, h: 120, bg: 'white' },
+  { name: 'fountain', src: '우유 하트 분수와 귀여운 얼룩소.png', w: 96, h: 100, bg: 'white' },
+  { name: 'photozone', src: '귀여운 픽셀 카우 포토프레임.png', w: 48, h: 50, bg: 'white' },
+  { name: 'cafe', src: '우유와 디저트가 있는 아늑한 픽셀 카페.png', w: 148, h: 104, bg: 'white' },
+  // 꿀꿀 인턴 표정 (메뉴 개발 창, 같은 칸 크기)
+  ...[['pig_yay', '반짝이는 앞치마 돼지-1.png'], ['pig_hmm', '앞치마를 입은 호기심 많은 아기 돼지-2.png'], ['pig_faint', '기절한 앞치마 돼지와 별들-3.png']].map(([name, src]) => ({ name, src, w: 56, h: 48, bg: 'white', box: [56, 48] })),
   // 작은 아이콘 (금화, 우유병, 하트). HTML 글자 옆에 씀
   ...['coin', 'milk', 'heart'].map((n, i) => ({ name: `icon_${n}`, src: '귀여운 복고풍 소 아이콘 세트.png', pieces: i, w: 16, h: 16, bg: 'white', box: [16, 16] })),
 
@@ -98,6 +107,7 @@ const LIST = [
     ['story_note', '딸기와 꽃봉인 편지의 아늑한 책상 풍경.png'],
     ['story_postcard', '햇살 가득한 우체통과 엽서.png'],
   ].map(([name, src]) => ({ name, src, w: 320, h: 200, bg: 'none', fill: true, dir: 'assets/story' })),
+  { name: 'story_pig', src: '한밤중 우유 소동.png', w: 320, h: 200, bg: 'none', fill: true, dir: 'assets/story' },
   { name: 'story_grandma', src: '꽃무늬 두건 할머니와 채소 바구니.png', w: 140, h: 176, bg: 'white', dir: 'assets/story' },
 ];
 

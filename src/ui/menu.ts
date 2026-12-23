@@ -1,5 +1,11 @@
 // 메뉴 개발 창: 창고 우유 두 개를 고르면 꿀꿀 인턴이 맛보고 반짝임 / 갸우뚱 / 기절.
 import pigUrl from '../../assets/sprites/pig.png?url';
+import pigYay from '../../assets/sprites/pig_yay.png?url';
+import pigHmm from '../../assets/sprites/pig_hmm.png?url';
+import pigFaint from '../../assets/sprites/pig_faint.png?url';
+
+/** 반응마다 다른 그림 (없으면 기본 그림) */
+const FACES: Record<string, string> = { yay: pigYay, hmm: pigHmm, faint: pigFaint };
 import { recipe, recipes } from '../core/data';
 import { menuPrice } from '../core/customers';
 import { pairKey, recipeParts, starUp, triedBefore, tryMenu } from '../core/menu';
@@ -34,7 +40,7 @@ export function openMenuLab(ctx: Ctx) {
     const fails = Object.entries(s.menuLog).filter(([k]) => k !== hide);
     body.innerHTML = `
       <div class="pig-row">
-        <div class="pig ${face}"><img src="${pigUrl}" alt="꿀꿀 인턴" /><span class="pig-fx"></span></div>
+        <div class="pig ${face}"><img src="${FACES[face] ?? pigUrl}" alt="꿀꿀 인턴" /><span class="pig-fx"></span></div>
         <div class="pig-say">${say}</div>
       </div>
       <p class="small">가진 아이디어 <b>${s.ideas}</b></p>
