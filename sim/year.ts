@@ -8,8 +8,7 @@ import { animalKind, building, customer, snack, start } from '../src/core/data';
 import { barnCapacity, canPlace, placeBuilding, upgradeBuilding, lockedByGrade, visitBonus } from '../src/core/farm';
 import { checkGrade } from '../src/core/grade';
 import { updatePostcard } from '../src/core/postcard';
-import { addEarned } from '../src/core/level';
-import { advance, collectField, cratePrice, feed, harvest, pet, sellToCrate } from '../src/core/rules';
+import { advance, collectField, feed, harvest, pet, sellToCrate } from '../src/core/rules';
 import type { GameState } from '../src/core/state';
 import { makeAnimal, newGameState } from '../src/core/state';
 import { stepIndex } from '../src/core/story';
@@ -33,13 +32,9 @@ export interface Habits {
   maxBarns: number;
 }
 
-/** 시험해 볼 규칙 바꾸기 (게임에는 아직 없음) */
+/** 시험해 볼 규칙 바꾸기 (게임에는 아직 없음). 납품 상자 값 내림(A)과 팁(B)은 2026-12-23에 게임에 넣음 */
 export interface Tweak {
   name: string;
-  /** 납품 상자: 같은 맛을 한 달에 free개 넘게 넣으면 하나마다 step씩 값이 내려감 (min까지) */
-  crateFade?: { free: number; step: number; min: number };
-  /** 좋아하는 맛을 사면 값의 이만큼을 팁으로 더 냄 */
-  likedTip?: number;
   /** 손님 오는 간격 배율 */
   visitMul?: number;
 }
@@ -95,32 +90,6 @@ export function simulateYear(strategy: Strategy, seed = 1, habits: Habits = DEFA
   let workerMonth: number | null = null;
   let barns = 0;
   const boosted = new Set<string>();
-  const crateMonth: Record<string, number> = {};
-  let crateMonthNo = -1;
-  /** 납품 상자 (crateFade가 있으면 같은 맛이 많을수록 값이 내려감) */
-  const toCrate = (key: string) => {
-    if (!tweak.crateFade) return sellToCrate(s, key);
-    const m = Math.floor(s.elapsed / (SECONDS_PER_WEEK * WEEKS_PER_MONTH));
-    if (m !== crateMonthNo) {
-      crateMonthNo = m;
-      for (const k of Object.keys(crateMonth)) delete crateMonth[k];
-    }
-    const [kind, fl] = key.split('.');
-    const unit = cratePrice(kind, fl, 0);
-    const { free, step, min } = tweak.crateFade;
-    let coins = 0;
-    for (let i = 0; i < (s.products[key] ?? 0); i++) {
-      const sold = crateMonth[key] ?? 0;
-      coins += Math.round(unit * Math.max(min, 1 - Math.max(0, sold - free + 1) * step));
-      crateMonth[key] = sold + 1;
-    }
-    delete s.products[key];
-    s.coins += coins;
-    s.ledger.crate += coins;
-    addEarned(s, coins);
-    return coins;
-  };
-
   const buyCow = () => {
     const flavor = strategy.flavorFor(s.animals.length);
     const cost = cowPrice + snack(flavor).cost;
@@ -162,15 +131,7 @@ export function simulateYear(strategy: Strategy, seed = 1, habits: Habits = DEFA
         const r = serve(s, who, 0);
         if (r.bought) {
           total.customers++;
-          if (r.liked) {
-            total.liked++;
-            if (tweak.likedTip) {
-              const tip = Math.round(r.price * tweak.likedTip);
-              s.coins += tip;
-              s.ledger.sales += tip;
-              addEarned(s, tip);
-            }
-          }
+          if (r.liked) total.liked++;
         }
       }
     }
@@ -203,7 +164,7 @@ export function simulateYear(strategy: Strategy, seed = 1, habits: Habits = DEFA
       boosted.add(k);
     }
     // 많이 쌓인 우유는 납품 상자로
-    for (const [key, n] of Object.entries(s.products)) if (n > habits.crateOver) toCrate(key);
+    for (const [key, n] of Object.entries(s.products)) if (n > habits.crateOver) sellToCrate(s, key);
     // 대회: 점수가 가장 높은 걸 냄
     if (s.contest && !s.contest.entered) {
       const keys = Object.keys(s.products).filter((k) => canEnter(s, k));
@@ -277,10 +238,4 @@ export function strategies(): Strategy[] {
 export const customerNames = () => ['kid', 'granny', 'worker'].map((id) => customer(id).name);
 
 /** 시험해 볼 규칙들 */
-export const TWEAKS: Tweak[] = [
-  NO_TWEAK,
-  { name: 'A. 납품 상자: 같은 맛 한 달 6개부터 하나마다 -10% (최저 30%)', crateFade: { free: 6, step: 0.1, min: 0.3 } },
-  { name: 'B. 좋아하는 맛이면 팁 +30%', likedTip: 0.3 },
-  { name: 'A + B', crateFade: { free: 6, step: 0.1, min: 0.3 }, likedTip: 0.3 },
-  { name: 'A + B + 손님 1.5배 자주', crateFade: { free: 6, step: 0.1, min: 0.3 }, likedTip: 0.3, visitMul: 2 / 3 },
-];
+export const TWEAKS: Tweak[] = [NO_TWEAK, { name: '손님이 1.5배 자주 옴', visitMul: 2 / 3 }];

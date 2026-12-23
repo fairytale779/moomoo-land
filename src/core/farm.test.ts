@@ -2,6 +2,7 @@ import { SAVE_VERSION } from './state';
 import { describe, expect, it } from 'vitest';
 import { avgStat, choose, customerPool, satisfaction, serve, stallPrice } from './customers';
 import { barnCapacity, canPlace, moveBuilding, placeBuilding, placedAt, removeBuilding, routeTo, waitFactorAt } from './farm';
+import { start } from './data';
 import { advance } from './rules';
 import { loadGame } from './save';
 import { makeAnimal, newGameState } from './state';
@@ -108,7 +109,12 @@ describe('손님 (GAME_SPEC 6-4, 8번)', () => {
     const before = state.coins;
     const r = serve(state, kid, 0);
     expect(r).toMatchObject({ bought: true, heart: true });
-    expect(state.coins).toBe(before + stallPrice(state, 'cow.strawberry'));
+    // 꼬마는 딸기를 좋아해서 팁을 더 냄 (data/start.json likedTip)
+    const price = stallPrice(state, 'cow.strawberry');
+    const tip = Math.round(price * start.likedTip!);
+    expect(r).toMatchObject({ price, tip, liked: true });
+    expect(tip).toBeGreaterThan(0);
+    expect(state.coins).toBe(before + price + tip);
     expect(state.products['cow.strawberry']).toBeUndefined();
     expect(state.hearts.kid).toBe(1);
     expect(state.ideas).toBe(1);

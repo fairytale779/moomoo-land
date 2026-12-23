@@ -1,11 +1,13 @@
 import { SAVE_VERSION } from './state';
 import { describe, expect, it } from 'vitest';
-import { Clock } from './clock';
+import { Clock, SECONDS_PER_WEEK, WEEKS_PER_MONTH } from './clock';
+import { building } from './data';
 import {
   MOOD_STOP,
   advance,
   collectField,
   cratePrice,
+  crateQuote,
   feed,
   harvest,
   harvestSeconds,
@@ -90,6 +92,27 @@ describe('먹이기, 쓰다듬기, 수확', () => {
     expect(sellToCrate(state, 'cow.strawberry')).toBe(21);
     expect(state.coins).toBe(before + 21);
     expect(state.products['cow.strawberry']).toBeUndefined();
+  });
+  it('같은 우유를 한 달에 많이 넣으면 납품 값이 하나씩 내려감 (최저까지), 달이 바뀌면 다시 제값', () => {
+    const { state } = farmCow();
+    const fade = building('crate').fade!;
+    const unit = cratePrice('cow', 'strawberry', 0);
+    state.products['cow.strawberry'] = fade.free;
+    expect(sellToCrate(state, 'cow.strawberry')).toBe(unit * fade.free);
+    // 다음 하나는 step만큼 싸짐
+    state.products['cow.strawberry'] = 1;
+    expect(crateQuote(state, 'cow.strawberry').low).toBeCloseTo(1 - fade.step);
+    expect(sellToCrate(state, 'cow.strawberry')).toBe(Math.round(unit * (1 - fade.step)));
+    // 아주 많이 넣어도 min 아래로는 안 내려감
+    state.products['cow.strawberry'] = 50;
+    expect(crateQuote(state, 'cow.strawberry').low).toBeCloseTo(fade.min);
+    // 다른 맛은 따로 셈
+    state.products['cow.choco'] = 1;
+    expect(crateQuote(state, 'cow.choco').low).toBe(1);
+    // 달이 바뀌면 장부가 새로 시작돼서 다시 제값
+    advance(state, SECONDS_PER_WEEK * WEEKS_PER_MONTH);
+    state.products['cow.strawberry'] = 1;
+    expect(crateQuote(state, 'cow.strawberry').low).toBe(1);
   });
   it('딸기밭은 1달(2분)마다 딸기 2개', () => {
     const state = newGameState();

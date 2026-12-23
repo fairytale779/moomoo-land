@@ -101,12 +101,29 @@ export function collectField(state: GameState, uid: string): { snack: string; am
   return { snack: id, amount };
 }
 
+/** 납품 상자에 한 종류를 다 넣으면 받을 코인. 같은 맛을 한 달에 많이 넣을수록 하나씩 싸짐.
+ *  low: 마지막 한 개가 원래 값의 몇 배인지 (1이면 안 깎임) */
+export function crateQuote(state: GameState, key: string, taste = 0): { coins: number; n: number; low: number } {
+  const n = state.products[key] ?? 0;
+  const [kindId, snackId] = key.split('.');
+  const unit = cratePrice(kindId, snackId, taste);
+  const fade = building('crate').fade;
+  const before = state.ledger.crateSold?.[key] ?? 0;
+  let coins = 0;
+  let low = 1;
+  for (let i = 0; i < n; i++) {
+    const f = fade ? Math.max(fade.min, 1 - Math.max(0, before + i - fade.free + 1) * fade.step) : 1;
+    coins += Math.max(1, Math.round(unit * f));
+    low = f;
+  }
+  return { coins, n, low };
+}
+
 /** 납품 상자에 한 종류를 전부 넘김. 받은 코인을 돌려줌 */
 export function sellToCrate(state: GameState, key: string, taste = 0): number {
-  const n = state.products[key] ?? 0;
+  const { coins, n } = crateQuote(state, key, taste);
   if (n <= 0) return 0;
-  const [kindId, snackId] = key.split('.');
-  const coins = cratePrice(kindId, snackId, taste) * n;
+  state.ledger.crateSold = { ...state.ledger.crateSold, [key]: (state.ledger.crateSold?.[key] ?? 0) + n };
   state.coins += coins;
   state.ledger.crate += coins;
   addEarned(state, coins);

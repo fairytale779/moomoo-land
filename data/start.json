@@ -1,6 +1,6 @@
 {
   "coins": 500,
-  "note": "게임을 처음 시작할 때 값. 숫자는 임시. layout은 처음 깔려 있는 시설. 입구 길은 대문(2번 칸) 위로 3칸. 처음 깔려 있는 시설 (칸 위치 c=가로, r=세로, 6×8칸). 손님은 customerEverySeconds(게임 초)마다 오고 한 번에 maxCustomers명까지. 납품 상자는 대문 바로 안쪽 오른쪽(3,7). plentyMilk: 창고에 우유가 이만큼 쌓이면 매점 이야기가 나옴.",
+  "note": "게임을 처음 시작할 때 값. 숫자는 임시. layout은 처음 깔려 있는 시설. 입구 길은 대문(2번 칸) 위로 3칸. 처음 깔려 있는 시설 (칸 위치 c=가로, r=세로, 6×8칸). 손님은 customerEverySeconds(게임 초)마다 오고 한 번에 maxCustomers명까지. 납품 상자는 대문 바로 안쪽 오른쪽(3,7). plentyMilk: 창고에 우유가 이만큼 쌓이면 매점 이야기가 나옴. likedTip: 손님이 좋아하는 맛을 사면 값의 이만큼을 팁으로 더 냄 (docs/BALANCE.md B안).",
   "customerEverySeconds": 20,
   "maxCustomers": 3,
   "serveSeconds": 2,
@@ -36,5 +36,6 @@
       "r": 7
     }
   ],
-  "plentyMilk": 5
+  "plentyMilk": 5,
+  "likedTip": 0.3
 }

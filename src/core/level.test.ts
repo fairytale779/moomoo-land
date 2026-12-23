@@ -39,7 +39,7 @@ describe('목장 레벨 (경험치)', () => {
     const before = s.xp;
     const r = serve(s, customer('kid'), 0);
     expect(r.bought && r.heart).toBe(true);
-    expect(s.xp).toBe(before + levels.xp.heart + Math.floor((r.bought ? r.price : 0) / levels.xp.coinsPerXp));
+    expect(s.xp).toBe(before + levels.xp.heart + Math.floor((r.bought ? r.price + r.tip : 0) / levels.xp.coinsPerXp));
   });
   it('레벨이 오르면 선물 (아이디어 → 간식 → 코인)', () => {
     const s = newGameState();

@@ -73,6 +73,8 @@ export interface Building {
   lab?: boolean;
   /** 꾸미기 칸에 나오는 장식 */
   decor?: boolean;
+  /** 납품 상자: 같은 우유를 한 달에 free개 넘게 넣으면 하나마다 step씩 값이 내려감 (min까지). docs/BALANCE.md A안 */
+  fade?: { free: number; step: number; min: number };
   /** 이 시설을 고쳐서 만듦 (새 축사 ← 축사). 놓지 않고 그 자리에서 바뀜 */
   upgradeOf?: string;
   /** 창고 우유를 파는 가게 (매점, 카페). 손님이 길로 찾아옴 */
@@ -142,6 +144,8 @@ export interface Start {
   serveSeconds: number;
   /** 창고에 우유가 이만큼 쌓이면 매점을 차리자는 이야기가 나옴 */
   plentyMilk: number;
+  /** 손님이 좋아하는 맛을 사면 값의 이만큼을 팁으로 더 냄 */
+  likedTip?: number;
   layout: { id: string; c: number; r: number }[];
 }
 export const start = startRaw as Start;

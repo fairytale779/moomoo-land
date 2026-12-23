@@ -1,6 +1,6 @@
 // 손님: 누가 오는지, 무엇을 사는지, 얼마나 만족하는지. GAME_SPEC 6-4, 8번.
 import type { Customer } from './data';
-import { customers, isOpen, levels, recipe, recipes } from './data';
+import { customers, isOpen, levels, recipe, recipes, start } from './data';
 import { addEarned, gainXp } from './level';
 import { productPrice } from './rules';
 import type { GameState } from './state';
@@ -80,7 +80,7 @@ export function satisfaction(liked: boolean, charmAvg: number, waitSeconds: numb
 }
 
 export type ServeResult =
-  | { bought: true; key: string; price: number; liked: boolean; sat: number; heart: boolean }
+  | { bought: true; key: string; price: number; tip: number; liked: boolean; sat: number; heart: boolean }
   | { bought: false; reason: 'none' | 'expensive' };
 
 /** 매점 차례가 온 손님에게 팔기. 창고에서 빠지고 코인, 장부, 하트가 바뀜. charmMult: 근처 포토존 */
@@ -91,9 +91,11 @@ export function serve(state: GameState, c: Customer, waitSeconds: number, waitFa
     state.products[k]--;
     if (state.products[k] <= 0) delete state.products[k];
   }
-  state.coins += pick.price;
-  state.ledger.sales += pick.price;
-  addEarned(state, pick.price);
+  // 좋아하는 맛이면 팁 (docs/BALANCE.md B안)
+  const tip = pick.liked ? Math.round(pick.price * (start.likedTip ?? 0)) : 0;
+  state.coins += pick.price + tip;
+  state.ledger.sales += pick.price + tip;
+  addEarned(state, pick.price + tip);
   state.ledger.customers++;
   const sat = satisfaction(pick.liked, avgStat(state, null, 'charm') * charmMult, waitSeconds, waitFactor);
   const heart = sat >= SAT_HEART;
@@ -103,5 +105,5 @@ export function serve(state: GameState, c: Customer, waitSeconds: number, waitFa
     state.ledger.hearts++;
     gainXp(state, levels.xp.heart);
   }
-  return { bought: true, ...pick, sat, heart };
+  return { bought: true, ...pick, tip, sat, heart };
 }

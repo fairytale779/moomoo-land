@@ -548,6 +548,7 @@ export class FarmScene extends Phaser.Scene {
           const r = serve(s, g.who, g.waited, waitFactorAt(s, stall), charmMultAt(s, stall));
           if (r.bought) {
             ui.pop(`+${r.price}코인`, g.x, g.y - 50, 'coin');
+            if (r.tip) this.time.delayedCall(350, () => ui.pop(`팁 +${r.tip}`, g.x + 14, g.y - 64, 'coin'));
             this.ctx.sfx('coin');
             if (r.heart)
               this.time.delayedCall(500, () => {

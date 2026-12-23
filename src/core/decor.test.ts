@@ -40,3 +40,16 @@ describe('농장 꾸미기', () => {
     expect(g.decorEver).toBe(2);
   });
 });
+
+describe('저장 버전 10 → 11', () => {
+  it('이번 달 납품 상자 기록이 0부터 시작', () => {
+    const old = { ...newGameState(), version: 10 } as Record<string, unknown>;
+    const ledger = { ...(old.ledger as Record<string, unknown>) };
+    delete ledger.crateSold;
+    old.ledger = ledger;
+    const m = new Map<string, string>([['moomooland.save', JSON.stringify(old)]]);
+    const g = loadGame({ getItem: (k: string) => m.get(k) ?? null, setItem: () => {}, removeItem: () => {} } as unknown as Storage);
+    expect(g.version).toBe(SAVE_VERSION);
+    expect(g.ledger.crateSold).toEqual({});
+  });
+});

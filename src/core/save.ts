@@ -84,6 +84,10 @@ function migrate(data: { version?: number } & Partial<GameState>): GameState {
     const bought = (data.placed ?? []).filter((p: { id: string }) => p.id === 'bench' || p.id === 'flower').length;
     data = { ...data, version: 10, decorEver: bought };
   }
+  if (data.version === 10) {
+    // 10 → 11: 납품 상자에 같은 맛을 많이 넣으면 값이 내려감. 이번 달 넣은 수는 0부터
+    data = { ...data, version: 11, ledger: { ...(data.ledger ?? emptyLedger()), crateSold: {} } };
+  }
   if (data.version !== SAVE_VERSION) throw new Error(`모르는 저장 버전: ${data.version}`);
   return { ...newGameState(), ...data } as GameState;
 }

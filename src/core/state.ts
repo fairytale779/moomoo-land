@@ -1,7 +1,7 @@
 import type { StatKey } from './data';
 import { FREE_SNACK, building, start } from './data';
 
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 
 export type Place = 'farm' | 'town' | 'shop';
 
@@ -40,11 +40,12 @@ export interface Ledger {
   flavors: string[]; // 이번 달 짠 우유 맛 (겹치지 않게)
   feeds: number; // 간식 먹인 횟수
   builds: number; // 지은 시설 (길 빼고)
+  crateSold?: Record<string, number>; // 이번 달 납품 상자에 넣은 우유 수 (맛별)
   /** 엽서 숙제 결과 (정산표에 보여줌) */
   tasksDone?: number;
   tasksTotal?: number;
 }
-export const emptyLedger = (): Ledger => ({ sales: 0, crate: 0, spent: 0, customers: 0, hearts: 0, prize: 0, milked: 0, flavors: [], feeds: 0, builds: 0 });
+export const emptyLedger = (): Ledger => ({ sales: 0, crate: 0, spent: 0, customers: 0, hearts: 0, prize: 0, milked: 0, flavors: [], feeds: 0, builds: 0, crateSold: {} });
 
 /** 이번 달 할아버지 엽서 숙제 */
 export interface Postcard {

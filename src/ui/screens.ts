@@ -3,7 +3,7 @@ import { animalKind, isOpen, snack, snacks, building, grades } from '../core/dat
 import {
   MOOD_STOP,
   canHarvest,
-  cratePrice,
+  crateQuote,
   feed,
   harvestSeconds,
   pet,
@@ -151,16 +151,15 @@ export function openCrate(ctx: Ctx, onSold: (coins: number) => void) {
     return;
   }
   const body = document.createElement('div');
-  body.innerHTML = '<p class="muted small">넣으면 마을 우유 수레가 가져가요. 바로 반값을 받아요.<br/>우유 매점에서는 손님에게 제값에 팔 수 있어요.</p>';
+  const fade = building('crate').fade;
+  body.innerHTML = `<p class="muted small">넣으면 마을 우유 수레가 가져가요. 바로 반값을 받아요.<br/>우유 매점에서는 손님에게 제값에 팔 수 있어요.${fade ? `<br/>같은 우유를 한 달에 ${fade.free}개 넘게 넣으면 수레가 곤란해해서 값이 조금씩 내려가요.` : ''}</p>`;
   let p: { close: () => void };
-  const priceOf = (key: string) => {
-    const [k, sn] = key.split('.');
-    return cratePrice(k, sn, 0);
-  };
   for (const [key, n] of items) {
     const b = document.createElement('button');
     b.className = 'list-btn';
-    b.innerHTML = `<b>${esc(productName(key))} ×${n}</b><span class="muted">${priceOf(key) * n}코인 받기</span>`;
+    const q = crateQuote(s, key);
+    const off = Math.round((1 - q.low) * 100);
+    b.innerHTML = `<b>${esc(productName(key))} ×${n}</b><span class="muted">${q.coins}코인 받기${off ? `<br/><span class="warn small">이번 달 많이 받아서 최대 -${off}%</span>` : ''}</span>`;
     b.addEventListener('click', () => {
       const coins = sellToCrate(s, key);
       p.close();
